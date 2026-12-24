@@ -108,7 +108,7 @@ function draw(width) {
     dots.append('title').text(model => model.name + ' · ' + metric.label + ' ' + model[metric.key].toFixed(3));
   }
   for (const value of [.25,.5,.75,1]) {
-    chart.append('text').attr('class','tick').attr('x', radius * value * .67).attr('y', -radius * value * .75)
+    chart.append('text').attr('class','tick').attr('x', radius * value * .90).attr('y', radius * value * .435)
       .attr('text-anchor','middle').text(value.toFixed(2));
   }
   inspect(select.value);
