@@ -69,5 +69,4 @@ viewer.addEventListener('click', event => {
 
 document.querySelector('[data-one-word]').addEventListener('click', () => {
   document.getElementById('tab-one-word').click();
-  document.getElementById('tab-one-word-P001').click();
 });
