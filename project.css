@@ -1,0 +1,90 @@
+nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .45em; }
+.subpage { max-width: 1120px; padding-bottom: 4rem; }
+.page-head { padding: clamp(2.8rem, 6vw, 5.2rem) 0 2.4rem; }
+.page-head h1 { font-size: clamp(3rem, 6.3vw, 5.5rem); max-width: 19ch; }
+.page-head p, .research-chart figcaption p, .guide > p { margin-top: 1rem; max-width: 72ch; color: var(--muted); }
+.subpage h2 { font-size: clamp(2.1rem, 4vw, 3.3rem); }
+.research-chart, .guide { margin: 0; padding: clamp(1.6rem, 3.8vw, 3rem) 0; border-top: 1px solid var(--line); }
+.research-chart figcaption p { margin-bottom: 1.6rem; }
+.chart-note { font-size: .91rem; color: var(--muted); margin: 1.1rem 0; max-width: 85ch; }
+.bars { padding: 1rem 1.25rem; background: var(--white); border: 1px solid var(--line); }
+.chart-row { display: grid; grid-template-columns: minmax(8.8rem,.9fr) minmax(0,2.05fr) minmax(0,1.1fr); gap: 1.2rem; align-items: center; padding: .53rem 0; }
+.chart-row.baseline { padding-block: .95rem; border-block: 1px solid var(--line); margin-bottom: .55rem; }
+.bar-head { align-items: start; padding-bottom: 1rem; }
+.bar-head h3, .bar-key, .model-name small, .before { font-family: var(--sans); }
+.bar-head h3 { font-size: 1.06rem; font-weight: 650; }
+.bar-key, .radar-controls { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.bar-key { color: var(--muted); font-size: .78rem; margin-top: .5rem; }
+.bar-key span { display: inline-flex; gap: .3rem; align-items: center; }
+.bar-key i { width: .82em; height: .82em; }
+.model-name { line-height: 1.2; }
+.chart-row strong { font-size: .94rem; }
+.model-name small, .before { display: block; font-size: .76rem; color: var(--muted); }
+.model-name small { margin-top: .2rem; }
+.bar { display: flex; height: 1.65rem; min-width: 0; }
+.segment { width: calc(100% * var(--n) / 24); display: grid; place-items: center; font: 650 .76rem/1 var(--sans); font-variant-numeric: tabular-nums; box-shadow: inset -1px 0 0 #ffffff60; }
+.human { background: #166e69; color: white; }
+.mixed { background: #edc16c; color: #342914; }
+.ai { background: #825570; color: white; }
+.final { background: #3b647f; color: white; }
+.draft { background: #aec6d6; color: #20394c; }
+.missing { background: repeating-linear-gradient(135deg, #e5e9e8 0 3px, #bfcacb 3px 4px); color: #263c3b; }
+.chart-mobile-switch { display: none; }
+#radar { max-width: 910px; margin: 1rem auto; }
+#radar svg { width: 100%; height: auto; display: block; overflow: visible; }
+#radar .tick { fill: #51645d; font: 11px var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 4; }
+#radar .axis-name { font: 550 14px var(--sans); fill: var(--ink); }
+#radar .axis-name.selected { fill: #115c41; font-weight: 750; }
+.radar-controls { gap: .45rem; }
+.radar-controls button, .chart-mobile-switch button { border: 1px solid var(--line); border-radius: 4px; padding: .45rem .7rem; background: var(--white); display: inline-flex; gap: .5rem; align-items: center; font-size: .85rem; font-weight: 550; }
+.radar-controls button[aria-pressed="false"] { color: #5d645c; background: #eee; text-decoration: line-through; }
+.radar-controls button svg { width: 2.2rem; height: 1rem; }
+#model-readout { padding: .85rem 1rem; border-block: 1px solid var(--line); background: var(--white); display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; font-size: .89rem; }
+#model-readout[hidden] { display: none; }
+#model-readout label { font-weight: 650; }
+#model-select { background: var(--paper); border: 1px solid #899589; color: var(--ink); padding: .4rem; font: inherit; max-width: 100%; }
+#model-values { font-variant-numeric: tabular-nums; }
+.score-table { margin: 1.6rem 0 0; }
+.score-table summary, .clients summary { cursor: pointer; font-weight: 650; }
+.scroll-table { overflow-x: auto; margin-top: .8rem; }
+.score-table table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.score-table :is(th,td) { border-bottom: 1px solid var(--line); padding: .55rem; text-align: right; }
+.score-table th:first-child { text-align: left; min-width: 10rem; }
+.score-table tbody th { font-weight: 550; }
+.score-table thead { background: var(--light); }
+.result-links { margin-top: .25rem; }
+.install-prompt { background: var(--light); border: 1px solid var(--line); padding: clamp(1.1rem,3.3vw,2.4rem); margin-bottom: 2rem; }
+.copyblock { margin: .8rem 0; position: relative; background: var(--white); border: 1px solid var(--line); padding: .85rem 1rem; }
+.copyblock pre { margin: 0; overflow-x: auto; font: .88rem/1.65 var(--mono); }
+.copyblock .prompt { max-width: 76ch; font-size: 1rem; overflow-wrap: anywhere; }
+.copy-control { border: 1px solid var(--forest); border-radius: 4px; background: var(--forest); color: white; margin-top: .8rem; padding: .35rem .7rem; font-size: .8rem; }
+.instructions { padding-left: 1.6rem; max-width: 58rem; }
+.instructions > li { padding-left: .5rem; margin: 1.6rem 0; }
+.instructions li::marker { color: var(--green); font-weight: 700; }
+.instructions h3 { font-size: 1.75rem; line-height: 1.2; }
+.instructions li > p { color: var(--muted); margin: .35rem 0 .75rem; }
+.clients { border-top: 1px solid var(--line); }
+.clients details { border-bottom: 1px solid var(--line); }
+.clients summary { padding: .65rem .4rem; }
+.guide > .copyblock { max-width: 54rem; }
+@media(max-width:720px) {
+  .chart-row { grid-template-columns: minmax(7rem, .9fr) minmax(0,2fr); gap: .55rem; }
+  .bars { padding: .7rem; }
+  .chart-row > :nth-child(3) { grid-column: 2; }
+  .bars.enhanced .chart-row > :nth-child(3) { display: none; }
+  .bars.enhanced.outcomes .chart-row > :nth-child(2) { display: none; }
+  .bars.enhanced.outcomes .chart-row > :nth-child(3) { display: flex; }
+  .bars.enhanced.outcomes .bar-head > :nth-child(3) { display: block; }
+  .chart-mobile-switch { display: flex; gap: .4rem; padding: .35rem 0 .7rem; }
+  .chart-mobile-switch button[aria-pressed="true"] { background: var(--forest); color: white; }
+  .chart-row strong { font-size: .83rem; }
+  .bar-head h3 { font-size: .95rem; }
+  .bar-key { gap: .2rem .45rem; font-size: .7rem; }
+  #radar .axis-name { font-size: 11px; }
+  #radar .tick { font-size: 10px; }
+  .score-table table { font-size: .8rem; }
+  .page-head p { font-size: .95rem; }
+}
+.venv { margin: .5rem 0; font-size: .9rem; }
+.venv summary { cursor: pointer; color: var(--green); }
+.venv p { margin: .4rem 0; }
