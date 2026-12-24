@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linguistic features · Deslopper</title>
+<link rel="canonical" href="https://deslopper.github.io/features/">
+<meta name="description" content="Definitions of the 177 linguistic features in Collection 1, with examples and results from 43 comparisons.">
+<style>
+:root{font:17px/1.5 system-ui,sans-serif;color:#172e32;background:#fff}
+*{box-sizing:border-box}body{margin:0}main,header{max-width:83rem;margin:auto;padding:0 clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid #ccdad8;padding-block:1rem}header a{font-weight:700;text-decoration:none}
+h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:500;margin:2rem 0 .6rem}
+h2{font-size:1.65rem;margin:2.5rem 0 .8rem}h2 small{font:500 1rem system-ui;color:#4d6264}
+a{color:#075c5e;text-underline-offset:.17em}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #aa5300;outline-offset:3px}
+p{max-width:54rem;margin:.5rem 0 1rem}nav{display:flex;gap:.35rem 1rem;flex-wrap:wrap;margin:1rem 0}
+details{max-width:54rem;padding:.6rem 0}summary{cursor:pointer;color:#075c5e;font-weight:600}
+label{font-weight:600;display:block;margin-top:1.2rem}input{font:inherit;width:min(100%,28rem);padding:.45rem .6rem;border:1px solid #728989;border-radius:.2rem}
+output{display:block;font-size:.9rem;margin-top:.3rem;color:#4d6264}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}
+thead{background:#edf5f2}td,th{vertical-align:top;padding:.55rem .65rem;border-bottom:1px solid #ccdad8}
+tbody th{font-weight:500}code{font-size:.91em;overflow-wrap:anywhere}table:has(th:nth-child(6)) th:first-child{width:16%}
+table:has(th:nth-child(6)) thead th:nth-child(2){width:23%}table:has(th:nth-child(6)) thead th:nth-child(3){width:41%}
+td[data-label=Effect],td[data-label=Sign]{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+#references{margin-bottom:3rem}li{max-width:60rem;padding:.25rem 0}[hidden]{display:none!important}
+@media(max-width:780px){thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+tbody,tr,td,th[scope=row]{display:block}table,tbody{width:100%}tr{padding:.75rem 0;border-bottom:1px solid #b8ccca}
+table:has(th:nth-child(6)) tbody th:first-child,tbody th[scope=row]{width:100%;color:#173e3d;font-weight:700}td,th{padding:.15rem 0;border:0}
+tbody td::before{content:attr(data-label) " ";font-weight:650;color:#4d6264;margin-right:.35rem}
+td[data-label=Effect],td[data-label=Sign]{display:inline-block;text-align:left;margin-right:1rem}}
+</style></head><body>
+<header><a href="/">Deslopper</a></header>
+<main><h1>Linguistic features</h1><p>Definitions of the 177 features retained in Collection 1. Bold type marks the construction in each illustrative example.</p>
+<nav aria-label="Feature categories"><a href="#word-choice">Word choice (7)</a> <a href="#syntax-and-clause-structure">Syntax and clause structure (79)</a> <a href="#discourse-and-paragraphs">Discourse and paragraphs (35)</a> <a href="#punctuation-and-formatting">Punctuation and formatting (12)</a> <a href="#rhythm-and-readability">Rhythm and readability (25)</a> <a href="#discourse-trees">Discourse trees (19)</a></nav><details><summary>How to read the table</summary><p>For the first five categories, Effect gives the median length-adjusted LLM-minus-human difference across 43 comparisons. For 39 comparisons we use the equally weighted mean of eight human datasets and express the difference in human standard deviations. For four datasets with human responses to the same inputs, the denominator is the pooled standard deviation of the two groups. Sign counts the comparisons with the same sign as the median. Scope gives the unit of text. The features with effect sizes are ordered by sign consistency within each theme.</p><p>Part-of-speech tags follow Universal Dependencies [<a href="#ref-demarneffe2021ud">13</a>], connective senses follow the Penn Discourse Treebank [<a href="#ref-prasad2008pdtb">14</a>, <a href="#ref-webber2019pdtb3">15</a>] and readability grades use textstat [<a href="#ref-textstat">16</a>].</p></details><div id="filter" hidden><label for="search">Find a feature</label><input type="search" id="search"><output id="count" for="search" aria-live="polite"></output></div><section class="category" id="word-choice"><h2>Word choice <small>(7)</small></h2>
+<table aria-label="Word choice"><thead><tr><th scope="col">Feature</th><th scope="col">What it counts</th><th scope="col">Example</th><th scope="col">Scope</th><th scope="col">Effect</th><th scope="col">Sign</th></tr></thead><tbody>
+<tr id="rare_word_share_incl_oov"><th scope="row"><code>rare_word_share_incl_oov</code></th>
+<td data-label="What it counts">share of content words with Zipf below 3, counting words missing from wordfreq as rare</td>
+<td data-label="Example">“We <strong>orthogonalize</strong> the <strong>heteroscedastic</strong> residuals.” The two bold content words are rarer than about 1 in a million words (Zipf below 3); the share is 2 of 3 content words.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.73</td>
+<td data-label="Sign">34</td>
+</tr>
+<tr id="yule_k"><th scope="row"><code>yule_k</code></th>
+<td data-label="What it counts">Yule's K [<a href="#ref-yule1944statistical">1</a>]</td>
+<td data-label="Example">“The model saw the data, the model fit the data, the model beat the data” repeats a few words many times and has a high K; text that rarely repeats words has a low K. Higher K means less varied vocabulary.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.69</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="hdd"><th scope="row"><code>hdd</code></th>
+<td data-label="What it counts">hypergeometric diversity D (sample 42) [<a href="#ref-mccarthy2007vocd">2</a>]</td>
+<td data-label="Example">For a random sample of 42 words, the expected number of different words. “We trained, tested and released three small models” scores near the maximum; text that repeats the same few words scores low.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">-0.40</td>
+<td data-label="Sign">28</td>
+</tr>
+<tr id="zipf_sd"><th scope="row"><code>zipf_sd</code></th>
+<td data-label="What it counts">standard deviation of Zipf frequency</td>
+<td data-label="Example">“We <strong>use</strong> the <strong>hyperparameter</strong> <strong>sweep</strong>” mixes very common and very rare words (large spread); “We use the same small set” uses only common words (small spread).</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.24</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="hapax_share"><th scope="row"><code>hapax_share</code></th>
+<td data-label="What it counts">lemma types occurring once over lemma types</td>
+<td data-label="Example">In “The cat sat. The cat slept.”, the lemmas sat and sleep occur once and the and cat twice, so 2 of 4 lemma types are used once (0.5).</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.18</td>
+<td data-label="Sign">26</td>
+</tr>
+<tr id="words_per_clause"><th scope="row"><code>words_per_clause</code></th>
+<td data-label="What it counts">words over clause heads</td>
+<td data-label="Example">“We stopped [clause 1] because the loss plateaued [clause 2].” has 6 words over 2 clauses = 3 words per clause.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">+0.12</td>
+<td data-label="Sign">32</td>
+</tr>
+<tr id="mtld"><th scope="row"><code>mtld</code></th>
+<td data-label="What it counts">measure of textual lexical diversity over lemmas [<a href="#ref-mccarthy2010mtld">3</a>]</td>
+<td data-label="Example">The average number of words a text runs before its type-token ratio falls to 0.72. Text with frequent repetition (“the model, the model, the model”) reaches that point sooner and scores lower.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.15</td>
+<td data-label="Sign">27</td>
+</tr>
+</tbody></table></section>
+<section class="category" id="syntax-and-clause-structure"><h2>Syntax and clause structure <small>(79)</small></h2>
+<table aria-label="Syntax and clause structure"><thead><tr><th scope="col">Feature</th><th scope="col">What it counts</th><th scope="col">Example</th><th scope="col">Scope</th><th scope="col">Effect</th><th scope="col">Sign</th></tr></thead><tbody>
+<tr id="dep_tree_depth_max"><th scope="row"><code>dep_tree_depth_max</code></th>
+<td data-label="What it counts">maximum token depth</td>
+<td data-label="Example">In “The man [who said [that the plan [that we made] failed]] left”, the word “made” sits five levels below the root “left”.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.80</td>
+<td data-label="Sign">37</td>
+</tr>
+<tr id="net_pos_transition_entropy"><th scope="row"><code>net_pos_transition_entropy</code></th>
+<td data-label="What it counts">entropy of UPOS bigram transitions</td>
+<td data-label="Example">Variety of adjacent tag pairs. “The large model beats the small model” repeats DET ADJ NOUN and scores lower than a sentence whose tag pairs all differ.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">-0.66</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="np_appositive_per100"><th scope="row"><code>np_appositive_per100</code></th>
+<td data-label="What it counts">appos arcs per 100 words</td>
+<td data-label="Example"><strong>Beemo, a benchmark of expert-edited answers,</strong> contains 2,187 prompts. (the appositive noun phrase renames Beemo)</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.67</td>
+<td data-label="Sign">38</td>
+</tr>
+<tr id="dep_xcomp_per100"><th scope="row"><code>dep_xcomp_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘xcomp’ per 100 alphabetic tokens</td>
+<td data-label="Example">We <strong>tried to replicate</strong> the result. / The model seems <strong>to overfit</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.58</td>
+<td data-label="Sign">42</td>
+</tr>
+<tr id="pos_trigram_repeat_rate"><th scope="row"><code>pos_trigram_repeat_rate</code></th>
+<td data-label="What it counts">share of UPOS trigram tokens whose type occurs more than once</td>
+<td data-label="Example">Share of three-tag sequences that occur more than once. “a fast model, a cheap model, a small model” repeats DET ADJ NOUN three times.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">-0.71</td>
+<td data-label="Sign">33</td>
+</tr>
+<tr id="clause_embedding_depth_max"><th scope="row"><code>clause_embedding_depth_max</code></th>
+<td data-label="What it counts">maximum of the above</td>
+<td data-label="Example">In “I think [that she said [that it failed]]”, the deepest clause is two levels down.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.65</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="dep_appos_per100"><th scope="row"><code>dep_appos_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘appos’ per 100 alphabetic tokens</td>
+<td data-label="Example">Same construction as above, counted per 100 alphabetic tokens: “our editor, <strong>Claude Opus</strong>, rewrote the text”.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.58</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="pp_chain_depth_mean"><th scope="row"><code>pp_chain_depth_mean</code></th>
+<td data-label="What it counts">mean nesting depth of prepositional chains</td>
+<td data-label="Example">the results <strong>of</strong> the analysis <strong>of</strong> the data <strong>from</strong> the survey: a chain of three nested prepositional phrases.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.55</td>
+<td data-label="Sign">39</td>
+</tr>
+<tr id="dep_dobj_per100"><th scope="row"><code>dep_dobj_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘dobj’ per 100 alphabetic tokens</td>
+<td data-label="Example">We trained <strong>the model</strong> and logged <strong>the loss</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.56</td>
+<td data-label="Sign">37</td>
+</tr>
+<tr id="dep_aux_per100"><th scope="row"><code>dep_aux_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘aux’ per 100 alphabetic tokens</td>
+<td data-label="Example">We <strong>have</strong> shown that it <strong>can</strong> fail and <strong>is</strong> failing now.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.51</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="dep_distance_mean"><th scope="row"><code>dep_distance_mean</code></th>
+<td data-label="What it counts">mean absolute head-dependent distance in tokens [<a href="#ref-gibson1998linguistic">4</a>, <a href="#ref-liu2008dependency">5</a>]</td>
+<td data-label="Example">In “The results, which we report in Table 2, <strong>are</strong> robust”, the subject “results” is 8 words away from its verb “are”; long gaps raise the mean.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">+0.53</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="net_word_clustering"><th scope="row"><code>net_word_clustering</code></th>
+<td data-label="What it counts">average clustering of that graph</td>
+<td data-label="Example">Build a graph that links content words appearing in adjacent positions. Text that keeps returning to the same few words (“model”, “data”, “loss”) forms many triangles and scores high.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.58</td>
+<td data-label="Sign">33</td>
+</tr>
+<tr id="sentence_type_fragment_share"><th scope="row"><code>sentence_type_fragment_share</code></th>
+<td data-label="What it counts">share of sentences classified fragment from verbal coordination and subordination arcs</td>
+<td data-label="Example">Sentences with no finite verb: “<strong>A clear improvement.</strong>” / “<strong>Fast, cheap and reliable.</strong>”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.45</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="pos_adp_per100"><th scope="row"><code>pos_adp_per100</code></th>
+<td data-label="What it counts">tokens with UPOS ADP per 100 alphabetic tokens</td>
+<td data-label="Example">Prepositions: <strong>in</strong>, <strong>of</strong>, <strong>on</strong>, <strong>for</strong>, <strong>with</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.47</td>
+<td data-label="Sign">37</td>
+</tr>
+<tr id="dep_acl_per100"><th scope="row"><code>dep_acl_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘acl’ per 100 alphabetic tokens</td>
+<td data-label="Example">a method <strong>called</strong> Delta; the decision <strong>to stop</strong> training</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.41</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="perfect_aspect_share"><th scope="row"><code>perfect_aspect_share</code></th>
+<td data-label="What it counts">share of verb groups with perfect aspect</td>
+<td data-label="Example">We <strong>have trained</strong>; it <strong>had finished</strong>.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.43</td>
+<td data-label="Sign">37</td>
+</tr>
+<tr id="pos_part_per100"><th scope="row"><code>pos_part_per100</code></th>
+<td data-label="What it counts">tokens with UPOS PART per 100 alphabetic tokens</td>
+<td data-label="Example">Particles: infinitive <strong>to</strong>, <strong>not</strong>, possessive <strong>'s</strong>, verb particles as in set <strong>up</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.39</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="dep_prep_per100"><th scope="row"><code>dep_prep_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘prep’ per 100 alphabetic tokens</td>
+<td data-label="Example">the results <strong>of</strong> the analysis <strong>in</strong> Table 2</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.41</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="dep_pobj_per100"><th scope="row"><code>dep_pobj_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘pobj’ per 100 alphabetic tokens</td>
+<td data-label="Example">the results of <strong>the analysis</strong> in <strong>Table 2</strong></td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.40</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="dep_distance_sd"><th scope="row"><code>dep_distance_sd</code></th>
+<td data-label="What it counts">standard deviation of dependency distance [<a href="#ref-gibson1998linguistic">4</a>, <a href="#ref-liu2008dependency">5</a>]</td>
+<td data-label="Example">Spread of the distances above: a text mixing adjacent arcs with very long ones has a large spread.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">+0.41</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="ing_progressive_per100"><th scope="row"><code>ing_progressive_per100</code></th>
+<td data-label="What it counts">VBG tokens classified as progressive per 100 words</td>
+<td data-label="Example">The model <strong>is learning</strong> the task.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.43</td>
+<td data-label="Sign">33</td>
+</tr>
+<tr id="progressive_aspect_share"><th scope="row"><code>progressive_aspect_share</code></th>
+<td data-label="What it counts">share of verb groups with progressive aspect</td>
+<td data-label="Example">The model <strong>is learning</strong>; we <strong>were testing</strong>.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.40</td>
+<td data-label="Sign">33</td>
+</tr>
+<tr id="pos_intj_per100"><th scope="row"><code>pos_intj_per100</code></th>
+<td data-label="What it counts">tokens with UPOS INTJ per 100 alphabetic tokens</td>
+<td data-label="Example">Interjections: <strong>Yes</strong>, <strong>oh</strong>, <strong>well</strong>, <strong>wow</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.31</td>
+<td data-label="Sign">38</td>
+</tr>
+<tr id="pos_aux_per100"><th scope="row"><code>pos_aux_per100</code></th>
+<td data-label="What it counts">tokens with UPOS AUX per 100 alphabetic tokens</td>
+<td data-label="Example">Auxiliaries and copulas: it <strong>is</strong> clear; we <strong>have</strong> run; it <strong>can</strong> fail.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.32</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="dep_amod_per100"><th scope="row"><code>dep_amod_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘amod’ per 100 alphabetic tokens</td>
+<td data-label="Example">a <strong>novel</strong> and <strong>robust</strong> method for <strong>large</strong> corpora</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.30</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="clause_complement_per_sentence"><th scope="row"><code>clause_complement_per_sentence</code></th>
+<td data-label="What it counts">complement clause heads per sentence</td>
+<td data-label="Example">We found <strong>that it failed</strong>. / She asked <strong>whether it scales</strong>.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.31</td>
+<td data-label="Sign">34</td>
+</tr>
+<tr id="pos_adv_per100"><th scope="row"><code>pos_adv_per100</code></th>
+<td data-label="What it counts">tokens with UPOS ADV per 100 alphabetic tokens</td>
+<td data-label="Example">Adverbs: <strong>quickly</strong>, <strong>very</strong>, <strong>often</strong>, <strong>also</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.29</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="ing_complement_per100"><th scope="row"><code>ing_complement_per100</code></th>
+<td data-label="What it counts">VBG tokens classified as complement per 100 words</td>
+<td data-label="Example">We started <strong>testing</strong>; avoid <strong>using</strong> this flag.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.26</td>
+<td data-label="Sign">38</td>
+</tr>
+<tr id="dep_advmod_per100"><th scope="row"><code>dep_advmod_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘advmod’ per 100 alphabetic tokens</td>
+<td data-label="Example">It <strong>quickly</strong> became <strong>very</strong> clear.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.26</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="np_relative_clause_share"><th scope="row"><code>np_relative_clause_share</code></th>
+<td data-label="What it counts">chunks whose head has a relative clause</td>
+<td data-label="Example">Share of noun phrases with a relative clause: “the paper <strong>that we cite</strong>”.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.24</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="dep_advcl_per100"><th scope="row"><code>dep_advcl_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘advcl’ per 100 alphabetic tokens</td>
+<td data-label="Example"><strong>When the loss plateaus</strong>, we stop. / We sample twice <strong>to reduce variance</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.23</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="clause_participial_or_complement_of_noun_per_sentence"><th scope="row"><code>clause_participial_or_complement_of_noun_per_sentence</code></th>
+<td data-label="What it counts">participial or complement of noun clause heads per sentence</td>
+<td data-label="Example">the claim <strong>that it works</strong>; data <strong>collected in 2019</strong></td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.22</td>
+<td data-label="Sign">37</td>
+</tr>
+<tr id="dep_head_final_share"><th scope="row"><code>dep_head_final_share</code></th>
+<td data-label="What it counts">share of arcs whose head follows the dependent</td>
+<td data-label="Example">In “the <strong>red</strong> car”, red depends on car, which comes after it (head-final arc). In “the car <strong>in</strong> the garage”, the arc points the other way.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.26</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="net_word_assortativity"><th scope="row"><code>net_word_assortativity</code></th>
+<td data-label="What it counts">degree assortativity</td>
+<td data-label="Example">In the same graph, whether frequent words tend to link to other frequent words (positive) or to rare ones (negative).</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">-0.24</td>
+<td data-label="Sign">31</td>
+</tr>
+<tr id="dep_motif_entropy"><th scope="row"><code>dep_motif_entropy</code></th>
+<td data-label="What it counts">entropy of dependent-label under head-label pairs</td>
+<td data-label="Example">Variety of (head label, dependent label) pairs, for example (verb, subject), (noun, adjective), (noun, relative clause).</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">-0.25</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="passive_share_of_predicates"><th scope="row"><code>passive_share_of_predicates</code></th>
+<td data-label="What it counts">passive subjects over verbal predicates</td>
+<td data-label="Example">“The model <strong>was trained</strong> on 2018 papers” is passive; “We trained the model” is active. Share of predicates that are passive.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.20</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="nonfinite_clause_share"><th scope="row"><code>nonfinite_clause_share</code></th>
+<td data-label="What it counts">complement of finite_clause_share</td>
+<td data-label="Example">Clauses with an infinitive or participle: “<strong>to train</strong> the model”; “<strong>having trained</strong> it”.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">+0.25</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="finite_clause_share"><th scope="row"><code>finite_clause_share</code></th>
+<td data-label="What it counts">clause heads that are finite (VBD, VBP, VBZ, MD or finite auxiliary)</td>
+<td data-label="Example">Clauses with a tensed verb: “she <strong>trains</strong> the model”; “it <strong>failed</strong>”.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.25</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="passive_per_sentence"><th scope="row"><code>passive_per_sentence</code></th>
+<td data-label="What it counts">nsubjpass tokens per sentence</td>
+<td data-label="Example">Passive subjects per sentence: “<strong>The data</strong> were collected and <strong>the model</strong> was tuned.” has 2.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.20</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="dep_nmod_spacy_per100"><th scope="row"><code>dep_nmod_spacy_per100</code></th>
+<td data-label="What it counts">ClearNLP nmod arcs per 100 words</td>
+<td data-label="Example">A noun-like word modifying another noun, as in “the <strong>May</strong> release” (spaCy's English “nmod” label).</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.23</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="pos_adj_per100"><th scope="row"><code>pos_adj_per100</code></th>
+<td data-label="What it counts">tokens with UPOS ADJ per 100 alphabetic tokens</td>
+<td data-label="Example">Adjectives: a <strong>large</strong>, <strong>careful</strong> study.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.22</td>
+<td data-label="Sign">31</td>
+</tr>
+<tr id="dep_relcl_per100"><th scope="row"><code>dep_relcl_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘relcl’ per 100 alphabetic tokens</td>
+<td data-label="Example">the model <strong>that we trained</strong>; the paper <strong>we cite</strong></td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.21</td>
+<td data-label="Sign">33</td>
+</tr>
+<tr id="clause_relative_per_sentence"><th scope="row"><code>clause_relative_per_sentence</code></th>
+<td data-label="What it counts">relative clause heads per sentence</td>
+<td data-label="Example">the paper <strong>that we cite</strong>; the model, <strong>which we froze</strong>,</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.20</td>
+<td data-label="Sign">34</td>
+</tr>
+<tr id="tense_switch_per_sentence"><th scope="row"><code>tense_switch_per_sentence</code></th>
+<td data-label="What it counts">changes of main-clause tense between adjacent sentences, per sentence</td>
+<td data-label="Example">“We <strong>trained</strong> the model. It <strong>achieves</strong> 90 percent.” switches from past to present between adjacent sentences.</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.18</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="clauses_per_sentence"><th scope="row"><code>clauses_per_sentence</code></th>
+<td data-label="What it counts">verbal clause heads (ROOT or clause relation) per sentence</td>
+<td data-label="Example">“We stopped because the loss plateaued.” has 2 verbal clauses in 1 sentence.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.19</td>
+<td data-label="Sign">32</td>
+</tr>
+<tr id="sentence_type_simple_share"><th scope="row"><code>sentence_type_simple_share</code></th>
+<td data-label="What it counts">share of sentences classified simple from verbal coordination and subordination arcs</td>
+<td data-label="Example">One clause: “The model converged.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.17</td>
+<td data-label="Sign">34</td>
+</tr>
+<tr id="clause_clausal_subject_per_sentence"><th scope="row"><code>clause_clausal_subject_per_sentence</code></th>
+<td data-label="What it counts">clausal subject clause heads per sentence</td>
+<td data-label="Example"><strong>What we found</strong> surprised us. / <strong>That it works</strong> is clear.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.17</td>
+<td data-label="Sign">33</td>
+</tr>
+<tr id="clause_embedding_depth_mean"><th scope="row"><code>clause_embedding_depth_mean</code></th>
+<td data-label="What it counts">mean count of clause relations on the path from a clause head to the root, maximum per sentence</td>
+<td data-label="Example">The same depth averaged over sentences: “We ran it.” is 0; “I think that it failed.” is 1.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.15</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="pos_det_per100"><th scope="row"><code>pos_det_per100</code></th>
+<td data-label="What it counts">tokens with UPOS DET per 100 alphabetic tokens</td>
+<td data-label="Example">Determiners: <strong>the</strong>, <strong>a</strong>, <strong>this</strong>, <strong>each</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.20</td>
+<td data-label="Sign">24</td>
+</tr>
+<tr id="clause_adverbial_per_sentence"><th scope="row"><code>clause_adverbial_per_sentence</code></th>
+<td data-label="What it counts">adverbial clause heads per sentence</td>
+<td data-label="Example"><strong>Although it is slow</strong>, it is accurate. / We stop <strong>when the loss plateaus</strong>.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.15</td>
+<td data-label="Sign">31</td>
+</tr>
+<tr id="ing_total_per100"><th scope="row"><code>ing_total_per100</code></th>
+<td data-label="What it counts">all VBG tokens per 100 words</td>
+<td data-label="Example">Every -ing word: <strong>Training</strong> a <strong>growing</strong> model <strong>using</strong> <strong>existing</strong> data.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.15</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="np_postmodifier_share"><th scope="row"><code>np_postmodifier_share</code></th>
+<td data-label="What it counts">chunks whose head has a prepositional, clausal or nominal postmodifier</td>
+<td data-label="Example">Share of noun phrases with material after the head noun: “the results <strong>of the study</strong>”.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.14</td>
+<td data-label="Sign">28</td>
+</tr>
+<tr id="pos_verb_per100"><th scope="row"><code>pos_verb_per100</code></th>
+<td data-label="What it counts">tokens with UPOS VERB per 100 alphabetic tokens</td>
+<td data-label="Example">Main verbs: we <strong>train</strong>, <strong>test</strong> and <strong>report</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.14</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="np_stacked_modifier_share"><th scope="row"><code>np_stacked_modifier_share</code></th>
+<td data-label="What it counts">chunks with three or more premodifiers</td>
+<td data-label="Example">Share of noun phrases with three or more modifiers before the noun: “<strong>large pretrained transformer language</strong> models”.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">-0.12</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="ing_other_per100"><th scope="row"><code>ing_other_per100</code></th>
+<td data-label="What it counts">VBG tokens classified as other per 100 words</td>
+<td data-label="Example">-ing words that fit none of the other roles, for example “<strong>according</strong> to the authors”.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.12</td>
+<td data-label="Sign">28</td>
+</tr>
+<tr id="dep_case_spacy_possessive_per100"><th scope="row"><code>dep_case_spacy_possessive_per100</code></th>
+<td data-label="What it counts">ClearNLP case arcs (possessive 's) per 100 words</td>
+<td data-label="Example">the model<strong>'s</strong> output; the authors<strong>'</strong> claim</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.08</td>
+<td data-label="Sign">43</td>
+</tr>
+<tr id="dep_tree_depth_mean"><th scope="row"><code>dep_tree_depth_mean</code></th>
+<td data-label="What it counts">mean token depth to the root</td>
+<td data-label="Example">Average depth of every word below the root of its sentence. Flat sentences (“We ran it.”) score low.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.12</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="np_premodifiers_mean"><th scope="row"><code>np_premodifiers_mean</code></th>
+<td data-label="What it counts">mean amod, compound, nmod, nummod before the head</td>
+<td data-label="Example">Mean modifiers before the noun: “the <strong>two</strong> <strong>large</strong> <strong>language</strong> models” has 3.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">+0.11</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="net_word_mean_degree"><th scope="row"><code>net_word_mean_degree</code></th>
+<td data-label="What it counts">mean degree of the adjacent content-lemma graph</td>
+<td data-label="Example">In the same graph, the average number of different neighbours a content word has.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.12</td>
+<td data-label="Sign">26</td>
+</tr>
+<tr id="sentence_type_compound_complex_share"><th scope="row"><code>sentence_type_compound_complex_share</code></th>
+<td data-label="What it counts">share of sentences classified compound-complex from verbal coordination and subordination arcs</td>
+<td data-label="Example">Two main clauses plus a subordinate one: “We stopped because it plateaued, and we saved the model.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.09</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="pos_cconj_per100"><th scope="row"><code>pos_cconj_per100</code></th>
+<td data-label="What it counts">tokens with UPOS CCONJ per 100 alphabetic tokens</td>
+<td data-label="Example">Coordinating conjunctions: <strong>and</strong>, <strong>but</strong>, <strong>or</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.10</td>
+<td data-label="Sign">28</td>
+</tr>
+<tr id="dep_cc_per100"><th scope="row"><code>dep_cc_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘cc’ per 100 alphabetic tokens</td>
+<td data-label="Example">apples <strong>and</strong> pears; slow <strong>but</strong> accurate</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.10</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="dep_distance_max"><th scope="row"><code>dep_distance_max</code></th>
+<td data-label="What it counts">maximum dependency distance [<a href="#ref-gibson1998linguistic">4</a>, <a href="#ref-liu2008dependency">5</a>]</td>
+<td data-label="Example">The longest single arc in the text, for example a subject separated from its verb by a long relative clause.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">+0.10</td>
+<td data-label="Sign">26</td>
+</tr>
+<tr id="dep_ccomp_per100"><th scope="row"><code>dep_ccomp_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘ccomp’ per 100 alphabetic tokens</td>
+<td data-label="Example">She said <strong>that the method works</strong>. / We asked <strong>whether it scales</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.08</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="ing_premodifier_per100"><th scope="row"><code>ing_premodifier_per100</code></th>
+<td data-label="What it counts">VBG tokens classified as premodifier per 100 words</td>
+<td data-label="Example">a <strong>growing</strong> body of work; the <strong>remaining</strong> cases</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.07</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="ing_reduced_relative_per100"><th scope="row"><code>ing_reduced_relative_per100</code></th>
+<td data-label="What it counts">VBG tokens classified as reduced relative per 100 words</td>
+<td data-label="Example">papers <strong>using</strong> this method (= papers that use this method)</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.06</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="clauses_per_t_unit"><th scope="row"><code>clauses_per_t_unit</code></th>
+<td data-label="What it counts">clauses over sentences whose root is verbal [<a href="#ref-hunt1965grammatical">6</a>]</td>
+<td data-label="Example">A T-unit is a main clause with everything attached to it. “We stopped because it plateaued, and we saved the model.” has 2 T-units and 3 clauses = 1.5.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.07</td>
+<td data-label="Sign">24</td>
+</tr>
+<tr id="ing_trailing_comma_adjunct_per100"><th scope="row"><code>ing_trailing_comma_adjunct_per100</code></th>
+<td data-label="What it counts">VBG adverbial adjuncts directly after a comma per 100 words (for example ', enabling')</td>
+<td data-label="Example">The loss fell quickly, <strong>enabling</strong> faster training.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.07</td>
+<td data-label="Sign">24</td>
+</tr>
+<tr id="np_length_mean"><th scope="row"><code>np_length_mean</code></th>
+<td data-label="What it counts">mean noun-chunk length in tokens</td>
+<td data-label="Example">“the large pretrained model” is 4 tokens; “it” is 1.</td>
+<td data-label="Scope">Phrase and clause</td>
+<td data-label="Effect">+0.07</td>
+<td data-label="Sign">24</td>
+</tr>
+<tr id="ing_adverbial_adjunct_per100"><th scope="row"><code>ing_adverbial_adjunct_per100</code></th>
+<td data-label="What it counts">VBG tokens classified as adverbial adjunct per 100 words</td>
+<td data-label="Example"><strong>Using</strong> this method, we halved the cost.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.05</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="pos_sconj_per100"><th scope="row"><code>pos_sconj_per100</code></th>
+<td data-label="What it counts">tokens with UPOS SCONJ per 100 alphabetic tokens</td>
+<td data-label="Example">Subordinating conjunctions: <strong>because</strong>, <strong>if</strong>, <strong>although</strong>, <strong>that</strong>.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.05</td>
+<td data-label="Sign">25</td>
+</tr>
+<tr id="dep_mark_per100"><th scope="row"><code>dep_mark_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘mark’ per 100 alphabetic tokens</td>
+<td data-label="Example">We stopped <strong>because</strong> it failed. / We know <strong>that</strong> it works.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.05</td>
+<td data-label="Sign">23</td>
+</tr>
+<tr id="clause_coordinate_per_sentence"><th scope="row"><code>clause_coordinate_per_sentence</code></th>
+<td data-label="What it counts">coordinate clause heads per sentence</td>
+<td data-label="Example">We ran the test and <strong>it failed</strong>. (second clause joined by a coordinator)</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.04</td>
+<td data-label="Sign">25</td>
+</tr>
+<tr id="sentence_type_complex_share"><th scope="row"><code>sentence_type_complex_share</code></th>
+<td data-label="What it counts">share of sentences classified complex from verbal coordination and subordination arcs</td>
+<td data-label="Example">A main clause plus a subordinate one: “We stopped because it plateaued.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.04</td>
+<td data-label="Sign">25</td>
+</tr>
+<tr id="dep_relation_entropy"><th scope="row"><code>dep_relation_entropy</code></th>
+<td data-label="What it counts">entropy of dependency labels</td>
+<td data-label="Example">Variety of dependency labels: a text using only subject, verb, object has low entropy; one using many relation types has high entropy.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">-0.01</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="pos_trigram_top_share"><th scope="row"><code>pos_trigram_top_share</code></th>
+<td data-label="What it counts">share of the most frequent UPOS trigram</td>
+<td data-label="Example">Share taken by the single most frequent three-tag sequence, for example DET ADJ NOUN.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">0.00</td>
+<td data-label="Sign">23</td>
+</tr>
+<tr id="ing_nominal_gerund_per100"><th scope="row"><code>ing_nominal_gerund_per100</code></th>
+<td data-label="What it counts">VBG tokens classified as nominal gerund per 100 words</td>
+<td data-label="Example"><strong>Training</strong> takes hours. / The <strong>reasoning</strong> is sound.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">0.00</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="dep_conj_per100"><th scope="row"><code>dep_conj_per100</code></th>
+<td data-label="What it counts">arcs labeled ‘conj’ per 100 alphabetic tokens</td>
+<td data-label="Example">apples and <strong>pears</strong>; slow but <strong>accurate</strong> (the second item of a coordination)</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">0.00</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="sentence_type_compound_share"><th scope="row"><code>sentence_type_compound_share</code></th>
+<td data-label="What it counts">share of sentences classified compound from verbal coordination and subordination arcs</td>
+<td data-label="Example">Two main clauses: “We trained it, and it converged.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">0.00</td>
+<td data-label="Sign">22</td>
+</tr>
+</tbody></table></section>
+<section class="category" id="discourse-and-paragraphs"><h2>Discourse and paragraphs <small>(35)</small></h2>
+<table aria-label="Discourse and paragraphs"><thead><tr><th scope="col">Feature</th><th scope="col">What it counts</th><th scope="col">Example</th><th scope="col">Scope</th><th scope="col">Effect</th><th scope="col">Sign</th></tr></thead><tbody>
+<tr id="opening_type_entropy"><th scope="row"><code>opening_type_entropy</code></th>
+<td data-label="What it counts">entropy of sentence-opening types</td>
+<td data-label="Example">Variety of opening types. “The model… The data… The results…” (all subject openings) scores low; “However,… In 2019,… Because… We…” scores high.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">-0.69</td>
+<td data-label="Sign">41</td>
+</tr>
+<tr id="open_repeated_word_sentence_share"><th scope="row"><code>open_repeated_word_sentence_share</code></th>
+<td data-label="What it counts">share of sentences whose first word repeats an earlier sentence opening</td>
+<td data-label="Example">“<strong>We</strong> train it. <strong>We</strong> test it. <strong>We</strong> report it.” The 2nd and 3rd sentences repeat an earlier opening word.</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.50</td>
+<td data-label="Sign">37</td>
+</tr>
+<tr id="open_coordinator_share"><th scope="row"><code>open_coordinator_share</code></th>
+<td data-label="What it counts">share of sentences whose first word is a coordinator opening</td>
+<td data-label="Example">Sentences starting with a coordinator: “<strong>But</strong> it failed.” / “<strong>And</strong> that matters.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.37</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="open_subject_share"><th scope="row"><code>open_subject_share</code></th>
+<td data-label="What it counts">share of sentences whose first word is a subject opening</td>
+<td data-label="Example">Sentences starting with the subject: “<strong>The model</strong> fails on long inputs.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.33</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="open_repeated_bigram_sentence_share"><th scope="row"><code>open_repeated_bigram_sentence_share</code></th>
+<td data-label="What it counts">share of sentences whose first two words repeat an earlier sentence opening</td>
+<td data-label="Example">“<strong>We then</strong> train it. <strong>We then</strong> test it.” The second sentence repeats an earlier two-word opening.</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.31</td>
+<td data-label="Sign">32</td>
+</tr>
+<tr id="open_other_share"><th scope="row"><code>open_other_share</code></th>
+<td data-label="What it counts">share of sentences whose first word is a other opening</td>
+<td data-label="Example">Openings that fit no category above, for example a number or quotation mark: “<strong>42</strong> papers…” / “<strong>Consider</strong> the case…”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.25</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="theme_constant_share"><th scope="row"><code>theme_constant_share</code></th>
+<td data-label="What it counts">subject equals previous subject [<a href="#ref-danes1974functional">7</a>]</td>
+<td data-label="Example">Consecutive sentences with the same subject: “<strong>The model</strong> learns fast. <strong>The model</strong> then plateaus.”</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.21</td>
+<td data-label="Sign">41</td>
+</tr>
+<tr id="pdtb_expansion_unambiguous_per_sentence"><th scope="row"><code>pdtb_expansion_unambiguous_per_sentence</code></th>
+<td data-label="What it counts">sense-unambiguous Expansion connectives per sentence</td>
+<td data-label="Example">Expansion connectives that have only one sense: <strong>for example</strong>, <strong>in addition</strong>, <strong>instead</strong>, <strong>in other words</strong>.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.21</td>
+<td data-label="Sign">37</td>
+</tr>
+<tr id="open_subordinate_share"><th scope="row"><code>open_subordinate_share</code></th>
+<td data-label="What it counts">share of sentences whose first word is a subordinate opening</td>
+<td data-label="Example">Sentences starting with a subordinator: “<strong>Because</strong> the loss plateaued, we stopped.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.25</td>
+<td data-label="Sign">31</td>
+</tr>
+<tr id="coordinator_clause_per_sentence"><th scope="row"><code>coordinator_clause_per_sentence</code></th>
+<td data-label="What it counts">CCONJ attached to a verb per sentence</td>
+<td data-label="Example">A coordinator joining two verbs or clauses: “We ran it <strong>and</strong> it failed.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.20</td>
+<td data-label="Sign">37</td>
+</tr>
+<tr id="pdtb_expansion_per_sentence"><th scope="row"><code>pdtb_expansion_per_sentence</code></th>
+<td data-label="What it counts">explicit expansion connectives (PDTB-3 top-level sense inventory) per sentence</td>
+<td data-label="Example">All explicit Expansion connectives, including ambiguous ones: <strong>and</strong>, <strong>also</strong>, <strong>for example</strong>, <strong>moreover</strong>.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.20</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="given_subject_share"><th scope="row"><code>given_subject_share</code></th>
+<td data-label="What it counts">sentences whose subject lemma already appeared earlier</td>
+<td data-label="Example">The subject's word already appeared earlier in the text: “We used <strong>a dataset</strong>. … <strong>The dataset</strong> contains…”</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.22</td>
+<td data-label="Sign">30</td>
+</tr>
+<tr id="it_extraposition_per_sentence"><th scope="row"><code>it_extraposition_per_sentence</code></th>
+<td data-label="What it counts">extraposed it-constructions ('It is clear that …'), per sentence</td>
+<td data-label="Example"><strong>It is clear that</strong> the method works.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.16</td>
+<td data-label="Sign">41</td>
+</tr>
+<tr id="theme_new_share"><th scope="row"><code>theme_new_share</code></th>
+<td data-label="What it counts">subject new relative to previous sentence [<a href="#ref-danes1974functional">7</a>]</td>
+<td data-label="Example">The subject is new relative to the previous sentence: “We collected reviews. <strong>Bots</strong> were removed.”</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.16</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="wh_cleft_per_sentence"><th scope="row"><code>wh_cleft_per_sentence</code></th>
+<td data-label="What it counts">what/where/why-initial sentences with root be</td>
+<td data-label="Example"><strong>What matters is</strong> the data.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.03</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="existential_there_per_sentence"><th scope="row"><code>existential_there_per_sentence</code></th>
+<td data-label="What it counts">sentences opening with expletive there</td>
+<td data-label="Example"><strong>There are</strong> three cases to consider.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.12</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="open_existential_share"><th scope="row"><code>open_existential_share</code></th>
+<td data-label="What it counts">share of sentences whose first word is a existential opening</td>
+<td data-label="Example">Sentences starting with existential there: “<strong>There</strong> are three cases.”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.12</td>
+<td data-label="Sign">40</td>
+</tr>
+<tr id="connective_sentence_initial_share"><th scope="row"><code>connective_sentence_initial_share</code></th>
+<td data-label="What it counts">sentences beginning with an inventory connective</td>
+<td data-label="Example">Sentences beginning with a connective: “<strong>However</strong>, …” / “<strong>Moreover</strong>, …”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.14</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="open_prepositional_share"><th scope="row"><code>open_prepositional_share</code></th>
+<td data-label="What it counts">share of sentences whose first word is a prepositional opening</td>
+<td data-label="Example">Sentences starting with a preposition: “<strong>In</strong> this section, we…”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.10</td>
+<td data-label="Sign">32</td>
+</tr>
+<tr id="open_adverbial_share"><th scope="row"><code>open_adverbial_share</code></th>
+<td data-label="What it counts">share of sentences whose first word is a adverbial opening</td>
+<td data-label="Example">Sentences starting with an adverb: “<strong>Finally</strong>, we…” / “<strong>Here</strong> we show…”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.11</td>
+<td data-label="Sign">31</td>
+</tr>
+<tr id="adjacent_lemma_overlap"><th scope="row"><code>adjacent_lemma_overlap</code></th>
+<td data-label="What it counts">Jaccard overlap of content lemmas in adjacent sentences</td>
+<td data-label="Example">Share of content words shared by adjacent sentences: “We trained the <strong>model</strong>. The <strong>model</strong> converged.” share “model”.</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.10</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="connective_unambiguous_total_per_sentence"><th scope="row"><code>connective_unambiguous_total_per_sentence</code></th>
+<td data-label="What it counts">explicit connectives excluding sense-ambiguous words (when, since, while, also, still, as, then, so …), per sentence</td>
+<td data-label="Example">All single-sense connectives per sentence (excluding words such as when, since, while, also, so that have several senses).</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.09</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="open_consecutive_same_word_share"><th scope="row"><code>open_consecutive_same_word_share</code></th>
+<td data-label="What it counts">share of adjacent sentence pairs starting with the same word</td>
+<td data-label="Example">Adjacent sentences starting with the same word: “<strong>The</strong> model… <strong>The</strong> data…”</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.07</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="connective_total_per_sentence"><th scope="row"><code>connective_total_per_sentence</code></th>
+<td data-label="What it counts">all inventory connective matches per sentence</td>
+<td data-label="Example">All connectives from the inventory per sentence, ambiguous ones included.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.05</td>
+<td data-label="Sign">25</td>
+</tr>
+<tr id="open_demonstrative_share"><th scope="row"><code>open_demonstrative_share</code></th>
+<td data-label="What it counts">share of sentences opening with this/these/those/such/that</td>
+<td data-label="Example">Sentences starting with this, these, those, such or that: “<strong>This</strong> shows that…”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.05</td>
+<td data-label="Sign">25</td>
+</tr>
+<tr id="theme_linear_share"><th scope="row"><code>theme_linear_share</code></th>
+<td data-label="What it counts">subject drawn from previous sentence's content lemmas [<a href="#ref-danes1974functional">7</a>]</td>
+<td data-label="Example">The subject comes from the previous sentence's content: “We collected <strong>reviews</strong>. <strong>The reviews</strong> came from 14 projects.”</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.03</td>
+<td data-label="Sign">26</td>
+</tr>
+<tr id="marker_dep_per_sentence"><th scope="row"><code>marker_dep_per_sentence</code></th>
+<td data-label="What it counts">mark arcs per sentence</td>
+<td data-label="Example">Words that introduce a subordinate clause, per sentence: “<strong>because</strong> it failed”, “<strong>that</strong> it works”.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.03</td>
+<td data-label="Sign">25</td>
+</tr>
+<tr id="pdtb_temporal_per_sentence"><th scope="row"><code>pdtb_temporal_per_sentence</code></th>
+<td data-label="What it counts">explicit temporal connectives (PDTB-3 top-level sense inventory) per sentence</td>
+<td data-label="Example">Explicit Temporal connectives: <strong>then</strong>, <strong>after</strong>, <strong>before</strong>, <strong>when</strong>, <strong>while</strong>.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.03</td>
+<td data-label="Sign">24</td>
+</tr>
+<tr id="subordinator_per_sentence"><th scope="row"><code>subordinator_per_sentence</code></th>
+<td data-label="What it counts">SCONJ tokens per sentence</td>
+<td data-label="Example">Subordinating words per sentence: <strong>because</strong>, <strong>if</strong>, <strong>although</strong>.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.03</td>
+<td data-label="Sign">23</td>
+</tr>
+<tr id="pdtb_temporal_unambiguous_per_sentence"><th scope="row"><code>pdtb_temporal_unambiguous_per_sentence</code></th>
+<td data-label="What it counts">sense-unambiguous Temporal connectives per sentence (temporal ‘when’ excluded)</td>
+<td data-label="Example">Temporal connectives with only one sense: <strong>afterwards</strong>, <strong>before</strong>, <strong>until</strong>, <strong>meanwhile</strong>.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.03</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="coref_mention_gap_chars_mean"><th scope="row"><code>coref_mention_gap_chars_mean</code></th>
+<td data-label="What it counts">mean character gap between consecutive mentions in a chain</td>
+<td data-label="Example">“<strong>Smith</strong> proposed the test in 2019. Several groups adopted it. <strong>She</strong> later…” The gap between “Smith” and “She” in characters.</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.03</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="open_participial_share"><th scope="row"><code>open_participial_share</code></th>
+<td data-label="What it counts">share of sentences whose first word is a participial opening</td>
+<td data-label="Example">Sentences starting with a participle: “<strong>Given</strong> these results, …” / “<strong>Using</strong> a probe, …”</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.02</td>
+<td data-label="Sign">24</td>
+</tr>
+<tr id="coref_unresolved_third_person_pronoun_share"><th scope="row"><code>coref_unresolved_third_person_pronoun_share</code></th>
+<td data-label="What it counts">share of third-person pronouns not in any coreference chain</td>
+<td data-label="Example">“<strong>It</strong> improves results.” where no earlier noun is the referent of “it”.</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.01</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="it_cleft_strict_per_sentence"><th scope="row"><code>it_cleft_strict_per_sentence</code></th>
+<td data-label="What it counts">it-clefts ('It is X that/who …') excluding extraposition, per sentence</td>
+<td data-label="Example"><strong>It is</strong> the data <strong>that</strong> matters, not the model.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">0.00</td>
+<td data-label="Sign">24</td>
+</tr>
+<tr id="end_weight_mean"><th scope="row"><code>end_weight_mean</code></th>
+<td data-label="What it counts">share of words after the root verb</td>
+<td data-label="Example">Share of each sentence that comes after its main verb: “We <strong>found</strong> a large and consistent effect in every field” puts most words after “found”.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">0.00</td>
+<td data-label="Sign">22</td>
+</tr>
+</tbody></table></section>
+<section class="category" id="punctuation-and-formatting"><h2>Punctuation and formatting <small>(12)</small></h2>
+<table aria-label="Punctuation and formatting"><thead><tr><th scope="col">Feature</th><th scope="col">What it counts</th><th scope="col">Example</th><th scope="col">Scope</th><th scope="col">Effect</th><th scope="col">Sign</th></tr></thead><tbody>
+<tr id="colon_before_clause_per100"><th scope="row"><code>colon_before_clause_per100</code></th>
+<td data-label="What it counts">colons followed by a finite clause, per 100 words</td>
+<td data-label="Example">The fix was simple<strong>:</strong> we cleared the cache before each run.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.55</td>
+<td data-label="Sign">38</td>
+</tr>
+<tr id="colon_before_list_per100"><th scope="row"><code>colon_before_list_per100</code></th>
+<td data-label="What it counts">colons followed by a list or noun-phrase series, per 100 words</td>
+<td data-label="Example">We use three datasets<strong>:</strong> SciHRA, Beemo and RAID.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.52</td>
+<td data-label="Sign">38</td>
+</tr>
+<tr id="parenthesis_open_per100"><th scope="row"><code>parenthesis_open_per100</code></th>
+<td data-label="What it counts">opening parentheses per 100 words</td>
+<td data-label="Example">The model <strong>(</strong>trained for three epochs) reached 91 percent.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.64</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="em_dash_per100"><th scope="row"><code>em_dash_per100</code></th>
+<td data-label="What it counts">em dashes per 100 words</td>
+<td data-label="Example">The result [EM DASH] to our surprise [EM DASH] held on every split. (Each [EM DASH] stands for the em dash character, U+2014.)</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.37</td>
+<td data-label="Sign">33</td>
+</tr>
+<tr id="comma_before_main_verb_per100"><th scope="row"><code>comma_before_main_verb_per100</code></th>
+<td data-label="What it counts">commas between a subject and its main verb, per 100 words</td>
+<td data-label="Example">The method we propose in this paper<strong>,</strong> works on any corpus. (comma between the subject and its verb “works”)</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.25</td>
+<td data-label="Sign">31</td>
+</tr>
+<tr id="comma_per100"><th scope="row"><code>comma_per100</code></th>
+<td data-label="What it counts">all commas per 100 words</td>
+<td data-label="Example">First<strong>,</strong> we load the data<strong>,</strong> clean it<strong>,</strong> and split it. (4 commas in 10 words = 40 per 100 words)</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.21</td>
+<td data-label="Sign">31</td>
+</tr>
+<tr id="comma_before_coordinator_per100"><th scope="row"><code>comma_before_coordinator_per100</code></th>
+<td data-label="What it counts">commas immediately before a coordinating conjunction, per 100 words</td>
+<td data-label="Example">We trained the model<strong>, and</strong> it converged after two hours.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.17</td>
+<td data-label="Sign">34</td>
+</tr>
+<tr id="comma_appositive_per100"><th scope="row"><code>comma_appositive_per100</code></th>
+<td data-label="What it counts">commas opening an apposition, per 100 words</td>
+<td data-label="Example">Beemo<strong>,</strong> a benchmark of expert-edited answers, has 2,187 prompts.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.13</td>
+<td data-label="Sign">31</td>
+</tr>
+<tr id="comma_other_per100"><th scope="row"><code>comma_other_per100</code></th>
+<td data-label="What it counts">commas not assigned any other role, per 100 words</td>
+<td data-label="Example">Yes<strong>,</strong> this matters. (a comma with none of the roles above: not before a verb, coordinator, apposition, relative clause or -ing tail)</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.12</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="semicolon_per100"><th scope="row"><code>semicolon_per100</code></th>
+<td data-label="What it counts">semicolons per 100 words</td>
+<td data-label="Example">The first run failed<strong>;</strong> the second succeeded.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.08</td>
+<td data-label="Sign">26</td>
+</tr>
+<tr id="comma_nonrestrictive_relative_per100"><th scope="row"><code>comma_nonrestrictive_relative_per100</code></th>
+<td data-label="What it counts">commas opening a non-restrictive relative clause, per 100 words</td>
+<td data-label="Example">The encoder<strong>, which</strong> we froze, has 12 layers.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">+0.06</td>
+<td data-label="Sign">28</td>
+</tr>
+<tr id="comma_before_participial_tail_per100"><th scope="row"><code>comma_before_participial_tail_per100</code></th>
+<td data-label="What it counts">commas introducing a sentence-final -ing participial phrase, per 100 words</td>
+<td data-label="Example">The loss fell quickly<strong>, making</strong> early stopping unnecessary.</td>
+<td data-label="Scope">Word</td>
+<td data-label="Effect">-0.04</td>
+<td data-label="Sign">22</td>
+</tr>
+</tbody></table></section>
+<section class="category" id="rhythm-and-readability"><h2>Rhythm and readability <small>(25)</small></h2>
+<table aria-label="Rhythm and readability"><thead><tr><th scope="col">Feature</th><th scope="col">What it counts</th><th scope="col">Example</th><th scope="col">Scope</th><th scope="col">Effect</th><th scope="col">Sign</th></tr></thead><tbody>
+<tr id="seq_treedepth_entropy"><th scope="row"><code>seq_treedepth_entropy</code></th>
+<td data-label="What it counts">Shannon entropy of rounded values of the per-sentence sequence of maximum dependency depth per sentence</td>
+<td data-label="Example">The sequence of maximum parse depth per sentence across the text, summarised by the Shannon entropy of the rounded values (how many different values occur, and how evenly). Example: Maximum depth per sentence 4, 4, 5, 4 (even) against 2, 7, 3, 9 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.80</td>
+<td data-label="Sign">38</td>
+</tr>
+<tr id="readability_gunning_fog"><th scope="row"><code>readability_gunning_fog</code></th>
+<td data-label="What it counts">Gunning fog index [<a href="#ref-gunning1952technique">8</a>]</td>
+<td data-label="Example">0.4 x (words per sentence + 100 x share of words with three or more syllables). “Our evaluation demonstrates considerable improvement.” (5 words, 4 long) scores far higher than “We ran it and it worked.”</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.61</td>
+<td data-label="Sign">39</td>
+</tr>
+<tr id="readability_automated_readability_index"><th scope="row"><code>readability_automated_readability_index</code></th>
+<td data-label="What it counts">automated readability index [<a href="#ref-senter1967ari">9</a>]</td>
+<td data-label="Example">4.71 x (characters per word) + 0.5 x (words per sentence) minus 21.43. Long words and long sentences raise it.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.57</td>
+<td data-label="Sign">41</td>
+</tr>
+<tr id="readability_flesch_kincaid_grade"><th scope="row"><code>readability_flesch_kincaid_grade</code></th>
+<td data-label="What it counts">Flesch-Kincaid grade [<a href="#ref-kincaid1975derivation">10</a>]</td>
+<td data-label="Example">0.39 x (words per sentence) + 11.8 x (syllables per word) minus 15.59, a US school grade.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.57</td>
+<td data-label="Sign">39</td>
+</tr>
+<tr id="readability_smog_index"><th scope="row"><code>readability_smog_index</code></th>
+<td data-label="What it counts">SMOG index [<a href="#ref-mclaughlin1969smog">11</a>]</td>
+<td data-label="Example">1.043 x square root of (words with three or more syllables x 30 / sentences) + 3.13.</td>
+<td data-label="Scope">Whole text</td>
+<td data-label="Effect">+0.61</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="seq_clausect_entropy"><th scope="row"><code>seq_clausect_entropy</code></th>
+<td data-label="What it counts">Shannon entropy of rounded values of the per-sentence sequence of clause heads per sentence</td>
+<td data-label="Example">The sequence of clauses per sentence across the text, summarised by the Shannon entropy of the rounded values (how many different values occur, and how evenly). Example: Clauses per sentence 2, 2, 2, 2 (even) against 1, 4, 1, 3 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.45</td>
+<td data-label="Sign">35</td>
+</tr>
+<tr id="sentence_final_syllables_mean"><th scope="row"><code>sentence_final_syllables_mean</code></th>
+<td data-label="What it counts">syllables in the last word of each sentence</td>
+<td data-label="Example">Syllables in the last word of each sentence: “…was <strong>fine</strong>.” (1) against “…was <strong>unprecedented</strong>.” (5).</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">+0.37</td>
+<td data-label="Sign">38</td>
+</tr>
+<tr id="seq_clausect_cv"><th scope="row"><code>seq_clausect_cv</code></th>
+<td data-label="What it counts">coefficient of variation of the per-sentence sequence of clause heads per sentence</td>
+<td data-label="Example">The sequence of clauses per sentence across the text, summarised by the standard deviation divided by the mean (variation relative to size). Example: Clauses per sentence 2, 2, 2, 2 (even) against 1, 4, 1, 3 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.39</td>
+<td data-label="Sign">36</td>
+</tr>
+<tr id="seq_clausect_burstiness"><th scope="row"><code>seq_clausect_burstiness</code></th>
+<td data-label="What it counts">(sd minus mean) over (sd plus mean) of the per-sentence sequence of clause heads per sentence [<a href="#ref-goh2008burstiness">12</a>]</td>
+<td data-label="Example">The sequence of clauses per sentence across the text, summarised by (sd minus mean) over (sd plus mean): near -1 for a regular sequence, near 0 for a random one, positive for clumped values. Example: Clauses per sentence 2, 2, 2, 2 (even) against 1, 4, 1, 3 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.37</td>
+<td data-label="Sign">38</td>
+</tr>
+<tr id="seq_commas_mean"><th scope="row"><code>seq_commas_mean</code></th>
+<td data-label="What it counts">mean of the per-sentence sequence of commas per sentence</td>
+<td data-label="Example">The sequence of commas per sentence across the text, summarised by the average over the sentences of a text. Example: Commas per sentence 1, 1, 1, 1 (even) against 0, 4, 0, 2 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.25</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="seq_sentlen_mean"><th scope="row"><code>seq_sentlen_mean</code></th>
+<td data-label="What it counts">mean of the per-sentence sequence of alphabetic words per sentence</td>
+<td data-label="Example">The sequence of words per sentence across the text, summarised by the average over the sentences of a text. Example: Sentence lengths 12, 13, 12, 14 (even) against 5, 28, 9, 17 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.24</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="seq_sentlen_cv"><th scope="row"><code>seq_sentlen_cv</code></th>
+<td data-label="What it counts">coefficient of variation of the per-sentence sequence of alphabetic words per sentence</td>
+<td data-label="Example">The sequence of words per sentence across the text, summarised by the standard deviation divided by the mean (variation relative to size). Example: Sentence lengths 12, 13, 12, 14 (even) against 5, 28, 9, 17 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.22</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="seq_treedepth_sd"><th scope="row"><code>seq_treedepth_sd</code></th>
+<td data-label="What it counts">population standard deviation of the per-sentence sequence of maximum dependency depth per sentence</td>
+<td data-label="Example">The sequence of maximum parse depth per sentence across the text, summarised by the standard deviation over the sentences of a text. Example: Maximum depth per sentence 4, 4, 5, 4 (even) against 2, 7, 3, 9 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.18</td>
+<td data-label="Sign">32</td>
+</tr>
+<tr id="seq_commas_entropy"><th scope="row"><code>seq_commas_entropy</code></th>
+<td data-label="What it counts">Shannon entropy of rounded values of the per-sentence sequence of commas per sentence</td>
+<td data-label="Example">The sequence of commas per sentence across the text, summarised by the Shannon entropy of the rounded values (how many different values occur, and how evenly). Example: Commas per sentence 1, 1, 1, 1 (even) against 0, 4, 0, 2 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.19</td>
+<td data-label="Sign">28</td>
+</tr>
+<tr id="seq_sentlen_burstiness"><th scope="row"><code>seq_sentlen_burstiness</code></th>
+<td data-label="What it counts">(sd minus mean) over (sd plus mean) of the per-sentence sequence of alphabetic words per sentence [<a href="#ref-goh2008burstiness">12</a>]</td>
+<td data-label="Example">The sequence of words per sentence across the text, summarised by (sd minus mean) over (sd plus mean): near -1 for a regular sequence, near 0 for a random one, positive for clumped values. Example: Sentence lengths 12, 13, 12, 14 (even) against 5, 28, 9, 17 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.18</td>
+<td data-label="Sign">29</td>
+</tr>
+<tr id="seq_treedepth_cv"><th scope="row"><code>seq_treedepth_cv</code></th>
+<td data-label="What it counts">coefficient of variation of the per-sentence sequence of maximum dependency depth per sentence</td>
+<td data-label="Example">The sequence of maximum parse depth per sentence across the text, summarised by the standard deviation divided by the mean (variation relative to size). Example: Maximum depth per sentence 4, 4, 5, 4 (even) against 2, 7, 3, 9 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.09</td>
+<td data-label="Sign">27</td>
+</tr>
+<tr id="seq_treedepth_burstiness"><th scope="row"><code>seq_treedepth_burstiness</code></th>
+<td data-label="What it counts">(sd minus mean) over (sd plus mean) of the per-sentence sequence of maximum dependency depth per sentence [<a href="#ref-goh2008burstiness">12</a>]</td>
+<td data-label="Example">The sequence of maximum parse depth per sentence across the text, summarised by (sd minus mean) over (sd plus mean): near -1 for a regular sequence, near 0 for a random one, positive for clumped values. Example: Maximum depth per sentence 4, 4, 5, 4 (even) against 2, 7, 3, 9 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.08</td>
+<td data-label="Sign">28</td>
+</tr>
+<tr id="seq_commas_burstiness"><th scope="row"><code>seq_commas_burstiness</code></th>
+<td data-label="What it counts">(sd minus mean) over (sd plus mean) of the per-sentence sequence of commas per sentence [<a href="#ref-goh2008burstiness">12</a>]</td>
+<td data-label="Example">The sequence of commas per sentence across the text, summarised by (sd minus mean) over (sd plus mean): near -1 for a regular sequence, near 0 for a random one, positive for clumped values. Example: Commas per sentence 1, 1, 1, 1 (even) against 0, 4, 0, 2 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.06</td>
+<td data-label="Sign">26</td>
+</tr>
+<tr id="seq_clausect_sd"><th scope="row"><code>seq_clausect_sd</code></th>
+<td data-label="What it counts">population standard deviation of the per-sentence sequence of clause heads per sentence</td>
+<td data-label="Example">The sequence of clauses per sentence across the text, summarised by the standard deviation over the sentences of a text. Example: Clauses per sentence 2, 2, 2, 2 (even) against 1, 4, 1, 3 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.06</td>
+<td data-label="Sign">23</td>
+</tr>
+<tr id="seq_treedepth_mean"><th scope="row"><code>seq_treedepth_mean</code></th>
+<td data-label="What it counts">mean of the per-sentence sequence of maximum dependency depth per sentence</td>
+<td data-label="Example">The sequence of maximum parse depth per sentence across the text, summarised by the average over the sentences of a text. Example: Maximum depth per sentence 4, 4, 5, 4 (even) against 2, 7, 3, 9 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">-0.04</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="seq_commas_sd"><th scope="row"><code>seq_commas_sd</code></th>
+<td data-label="What it counts">population standard deviation of the per-sentence sequence of commas per sentence</td>
+<td data-label="Example">The sequence of commas per sentence across the text, summarised by the standard deviation over the sentences of a text. Example: Commas per sentence 1, 1, 1, 1 (even) against 0, 4, 0, 2 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.04</td>
+<td data-label="Sign">25</td>
+</tr>
+<tr id="words_per_sentence_mean"><th scope="row"><code>words_per_sentence_mean</code></th>
+<td data-label="What it counts">mean alphabetic words per sentence</td>
+<td data-label="Example">“We ran it. It failed twice.” has 3 and 3 words, mean 3.</td>
+<td data-label="Scope">Sentence</td>
+<td data-label="Effect">-0.02</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="seq_sentlen_sd"><th scope="row"><code>seq_sentlen_sd</code></th>
+<td data-label="What it counts">population standard deviation of the per-sentence sequence of alphabetic words per sentence</td>
+<td data-label="Example">The sequence of words per sentence across the text, summarised by the standard deviation over the sentences of a text. Example: Sentence lengths 12, 13, 12, 14 (even) against 5, 28, 9, 17 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">+0.01</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="seq_commas_cv"><th scope="row"><code>seq_commas_cv</code></th>
+<td data-label="What it counts">coefficient of variation of the per-sentence sequence of commas per sentence</td>
+<td data-label="Example">The sequence of commas per sentence across the text, summarised by the standard deviation divided by the mean (variation relative to size). Example: Commas per sentence 1, 1, 1, 1 (even) against 0, 4, 0, 2 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">0.00</td>
+<td data-label="Sign">22</td>
+</tr>
+<tr id="seq_clausect_mean"><th scope="row"><code>seq_clausect_mean</code></th>
+<td data-label="What it counts">mean of the per-sentence sequence of clause heads per sentence</td>
+<td data-label="Example">The sequence of clauses per sentence across the text, summarised by the average over the sentences of a text. Example: Clauses per sentence 2, 2, 2, 2 (even) against 1, 4, 1, 3 (uneven).</td>
+<td data-label="Scope">Between sentences</td>
+<td data-label="Effect">0.00</td>
+<td data-label="Sign">22</td>
+</tr>
+</tbody></table></section>
+<section class="category" id="discourse-trees"><h2>Discourse trees <small>(19)</small></h2>
+<p>All 19 features describe the discourse tree for a whole text.</p>
+<table aria-label="Discourse trees"><thead><tr><th scope="col">Feature</th><th scope="col">What it counts</th></tr></thead><tbody>
+<tr id="rst_units_per100"><th scope="row"><code>rst_units_per100</code></th>
+<td data-label="What it counts">Discourse units per 100 words.</td>
+</tr>
+<tr id="rst_normalized_depth"><th scope="row"><code>rst_normalized_depth</code></th>
+<td data-label="What it counts">For a tree with <i>L</i> discourse units, the mean depth of its leaves divided by max(1, log<sub>2</sub> <i>L</i>).</td>
+</tr>
+<tr id="rst_share_attribution"><th scope="row"><code>rst_share_attribution</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled attribution.</td>
+</tr>
+<tr id="rst_share_background"><th scope="row"><code>rst_share_background</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled background.</td>
+</tr>
+<tr id="rst_share_cause"><th scope="row"><code>rst_share_cause</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled cause.</td>
+</tr>
+<tr id="rst_share_comparison"><th scope="row"><code>rst_share_comparison</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled comparison.</td>
+</tr>
+<tr id="rst_share_condition"><th scope="row"><code>rst_share_condition</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled condition.</td>
+</tr>
+<tr id="rst_share_contrast"><th scope="row"><code>rst_share_contrast</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled contrast.</td>
+</tr>
+<tr id="rst_share_elaboration"><th scope="row"><code>rst_share_elaboration</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled elaboration.</td>
+</tr>
+<tr id="rst_share_enablement"><th scope="row"><code>rst_share_enablement</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled enablement.</td>
+</tr>
+<tr id="rst_share_evaluation"><th scope="row"><code>rst_share_evaluation</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled evaluation.</td>
+</tr>
+<tr id="rst_share_explanation"><th scope="row"><code>rst_share_explanation</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled explanation.</td>
+</tr>
+<tr id="rst_share_joint"><th scope="row"><code>rst_share_joint</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled joint.</td>
+</tr>
+<tr id="rst_share_manner-means"><th scope="row"><code>rst_share_manner-means</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled manner-means.</td>
+</tr>
+<tr id="rst_share_same-unit"><th scope="row"><code>rst_share_same-unit</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled same-unit.</td>
+</tr>
+<tr id="rst_share_summary"><th scope="row"><code>rst_share_summary</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled summary.</td>
+</tr>
+<tr id="rst_share_temporal"><th scope="row"><code>rst_share_temporal</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled temporal.</td>
+</tr>
+<tr id="rst_share_textual-organization"><th scope="row"><code>rst_share_textual-organization</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled textual-organization.</td>
+</tr>
+<tr id="rst_share_topic-comment"><th scope="row"><code>rst_share_topic-comment</code></th>
+<td data-label="What it counts">Share of relations in the tree labeled topic-comment.</td>
+</tr>
+</tbody></table></section><section id="references"><h2>References</h2><ol><li id="ref-yule1944statistical">G. Udny Yule (1944). The Statistical Study of Literary Vocabulary. <i>Cambridge University Press</i>.</li>
+<li id="ref-mccarthy2007vocd">Philip M. McCarthy, Scott Jarvis (2007). vocd: A Theoretical and Empirical Evaluation. <i>Language Testing</i>.</li>
+<li id="ref-mccarthy2010mtld">Philip M. McCarthy, Scott Jarvis (2010). MTLD, vocd-D, and HD-D: A Validation Study of Sophisticated Approaches to Lexical Diversity Assessment. <i>Behavior Research Methods</i>.</li>
+<li id="ref-gibson1998linguistic">Edward Gibson (1998). Linguistic Complexity: Locality of Syntactic Dependencies. <i>Cognition</i>.</li>
+<li id="ref-liu2008dependency">Haitao Liu (2008). Dependency Distance as a Metric of Language Comprehension Difficulty. <i>Journal of Cognitive Science</i>.</li>
+<li id="ref-hunt1965grammatical">Kellogg W. Hunt (1965). Grammatical Structures Written at Three Grade Levels. <i>National Council of Teachers of English</i>.</li>
+<li id="ref-danes1974functional">František Daneš (1974). Functional Sentence Perspective and the Organization of the Text. <i>Papers on Functional Sentence Perspective</i>.</li>
+<li id="ref-gunning1952technique">Robert Gunning (1952). The Technique of Clear Writing. <i>McGraw-Hill</i>.</li>
+<li id="ref-senter1967ari">R. J. Senter, E. A. Smith (1967). Automated Readability Index. <i>Aerospace Medical Research Laboratories, Wright-Patterson Air Force Base</i>.</li>
+<li id="ref-kincaid1975derivation">J. Peter Kincaid, Robert P. Fishburne, Richard L. Rogers, Brad S. Chissom (1975). Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel. <i>Naval Technical Training Command</i>.</li>
+<li id="ref-mclaughlin1969smog">G. Harry McLaughlin (1969). SMOG Grading: A New Readability Formula. <i>Journal of Reading</i>.</li>
+<li id="ref-goh2008burstiness">K.-I. Goh, A.-L. Barabási (2008). Burstiness and Memory in Complex Systems. <i>EPL (Europhysics Letters)</i>.</li>
+<li id="ref-demarneffe2021ud">Marie-Catherine de Marneffe, Christopher D. Manning, Joakim Nivre, Daniel Zeman (2021). Universal Dependencies. <i>Computational Linguistics</i>.</li>
+<li id="ref-prasad2008pdtb">Rashmi Prasad, Nikhil Dinesh, Alan Lee, Eleni Miltsakaki, Livio Robaldo, Aravind Joshi, Bonnie Webber (2008). The Penn Discourse TreeBank 2.0. <i>Proceedings of the Sixth International Conference on Language Resources and Evaluation (LREC)</i>.</li>
+<li id="ref-webber2019pdtb3">Bonnie Webber, Rashmi Prasad, Alan Lee, Aravind Joshi (2019). The Penn Discourse Treebank 3.0 Annotation Manual. <i>University of Pennsylvania</i>.</li>
+<li id="ref-textstat">Shivam Bansal, Chaitanya Aggarwal (2026). <a href="https://github.com/textstat/textstat">textstat: Calculate Statistical Features from Text</a>. <i>Python package, version 0.7.13</i>.</li></ol></section></main><script>
+const search = document.getElementById('search');
+const status = document.getElementById('count');
+const categories = [...document.querySelectorAll('.category')];
+function filterFeatures() {
+  const query = search.value.trim().toLowerCase();
+  let count = 0;
+  for (const category of categories) {
+    let shown = 0;
+    for (const row of category.querySelectorAll('tbody tr')) {
+      row.hidden = !row.textContent.toLowerCase().includes(query);
+      if (!row.hidden) shown++;
+    }
+    category.hidden = shown === 0;
+    count += shown;
+  }
+  status.textContent = query ? count + ' of 177 features' : '';
+}
+search.addEventListener('input', filterFeatures);
+document.querySelector('nav').addEventListener('click', () => {
+  search.value = '';
+  filterFeatures();
+});
+document.getElementById('filter').hidden = false;
+</script></body></html>
