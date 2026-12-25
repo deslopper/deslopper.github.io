@@ -1,0 +1,472 @@
+{
+  "categories": [
+    "Word choice",
+    "Syntax and clause structure",
+    "Discourse and paragraphs",
+    "Punctuation and formatting",
+    "Rhythm and readability",
+    "Discourse trees"
+  ],
+  "demo3_corpus_and_era": {
+    "arxiv": {
+      "prior": [
+        -0.006496066254220031,
+        -0.024825459794216957,
+        0.01074075147517256
+      ],
+      "recent": [
+        0.15988259184085712,
+        0.13876602122378512,
+        0.18121421785573877
+      ],
+      "means": {
+        "2018": 0.010760141729290696,
+        "2022": 0.004264075475070665,
+        "2026": 0.16414666731592778
+      }
+    },
+    "iclr": {
+      "each": 116,
+      "mean2022": 0.09272161352125567,
+      "mean2026": 0.2759235145911727,
+      "recent": [
+        0.18320190106991702,
+        0.1552023198213728,
+        0.2104832750595869
+      ]
+    },
+    "terms": {
+      "rather than": [
+        200.72,
+        169.28,
+        1153.79
+      ],
+      "held out": [
+        7.97,
+        14.91,
+        217.81
+      ],
+      "every": [
+        256.1,
+        209.78,
+        1076.83
+      ],
+      "across": [
+        494.91,
+        576.34,
+        2125.43
+      ],
+      "semicolon": [
+        1810.99,
+        1500.49,
+        2919.63
+      ],
+      "crucial": [
+        74.65,
+        87.28,
+        38.47
+      ],
+      "a novel": [
+        129.43,
+        150.63,
+        43.05
+      ],
+      "we can": [
+        735.97,
+        763.99,
+        205.87
+      ],
+      "note that": [
+        603.75,
+        603.66,
+        189.22
+      ],
+      "various": [
+        302.41,
+        378.52,
+        102.69
+      ]
+    },
+    "paper_count": 1761,
+    "domain": {
+      "“should”": [
+        465.9039901104364,
+        5949.28
+      ],
+      "Semicolons": [
+        965.0467985988123,
+        919.7479999999999
+      ],
+      "Opening parentheses": [
+        10118.92167712339,
+        7786.73
+      ],
+      "Numbers": [
+        10287.738873698689,
+        25763.2
+      ]
+    },
+    "ml_papers": 546,
+    "headings_sd": 3.98,
+    "bold_sd": 1.15
+  },
+  "table1_comparison": {
+    "tools": [
+      "Pangram",
+      "GPTZero",
+      "DetectGPT",
+      "Antislop",
+      "PASTA",
+      "Deslopper"
+    ],
+    "groups": [
+      {
+        "name": "Score stability and interpretability",
+        "rows": [
+          {
+            "label": "Minimal-edit stability in our experiments",
+            "values": [
+              "no",
+              "no",
+              "partial",
+              "yes",
+              "na",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "No spillover in scores or lexical matches",
+            "values": [
+              "no",
+              "no",
+              "na",
+              "yes",
+              "na",
+              "yes"
+            ],
+            "footnotes": [
+              "1"
+            ]
+          },
+          {
+            "label": "Graded score without a probability ceiling",
+            "values": [
+              "no",
+              "no",
+              "yes",
+              "yes",
+              "na",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "Identifies the construction behind a finding",
+            "values": [
+              "no",
+              "no",
+              "no",
+              "yes",
+              "na",
+              "yes"
+            ],
+            "footnotes": []
+          }
+        ]
+      },
+      {
+        "name": "Explicit linguistic coverage",
+        "rows": [
+          {
+            "label": "Words and phrases",
+            "values": [
+              "no",
+              "no",
+              "no",
+              "yes",
+              "no",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "Parsed syntax and clause structure",
+            "values": [
+              "no",
+              "no",
+              "no",
+              "no",
+              "no",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "Discourse, rhythm and formatting",
+            "values": [
+              "no",
+              "no",
+              "no",
+              "partial",
+              "no",
+              "yes"
+            ],
+            "footnotes": []
+          }
+        ]
+      },
+      {
+        "name": "Reference-corpus grounding",
+        "rows": [
+          {
+            "label": "Domain and task reference without retraining",
+            "values": [
+              "no",
+              "no",
+              "no",
+              "partial",
+              "no",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "Reference by era",
+            "values": [
+              "no",
+              "no",
+              "no",
+              "no",
+              "no",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "Screens style features for topic dependence",
+            "values": [
+              "no",
+              "no",
+              "no",
+              "no",
+              "no",
+              "yes"
+            ],
+            "footnotes": []
+          }
+        ]
+      },
+      {
+        "name": "Unified workflow and deployment",
+        "rows": [
+          {
+            "label": "Detects and quantifies patterns or AI writing",
+            "values": [
+              "yes",
+              "yes",
+              "yes",
+              "partial",
+              "na",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "Revises a completed passage",
+            "values": [
+              "na",
+              "na",
+              "na",
+              "no",
+              "no",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "Works without generator weights or log probabilities",
+            "values": [
+              "yes",
+              "yes",
+              "no",
+              "partial",
+              "no",
+              "yes"
+            ],
+            "footnotes": []
+          },
+          {
+            "label": "Uses the same findings to score and revise",
+            "values": [
+              "na",
+              "na",
+              "na",
+              "partial",
+              "no",
+              "partial"
+            ],
+            "footnotes": [
+              "3"
+            ]
+          },
+          {
+            "label": "Checks source content after revision",
+            "values": [
+              "na",
+              "na",
+              "na",
+              "no",
+              "no",
+              "yes"
+            ],
+            "footnotes": [
+              "2"
+            ]
+          }
+        ]
+      }
+    ],
+    "footnotes": {
+      "1": "For Pangram and GPTZero this row compares AI scores on identical text. For the lexical checks consider an Antislop pattern such as “It wasn't just X. It was Y.” Both sentences belong to the match. A change to either can remove it. Some Deslopper warnings depend on the parser. We removed a comma from the original passage. A clause warning changed elsewhere in the passage and the slop index went from 0.422 to 0.399.",
+      "2": "Numbers, units, names, explicit negations, citations and protected spans can be compared directly with the source. A revision may still shift a claim’s scope or strength, as in the authors’ disclosure in Section 5.",
+      "3": "The editor can highlight a word or a grammatical construction. For the index we also use properties of a paragraph that depend on more than one sentence."
+    }
+  },
+  "passages": {
+    "original": {
+      "text": "The results reject a scalar view of pretraining benefit. The same pretrained backbone can make process structure more accessible, lose that advantage under future-optimal expert selection, and still support lower numerical forecasting error. Evidence-sensitive behavior likewise appears under a task-specific readout but not under a shared question-conditioned scorer. Pretraining is therefore better understood as a decision-conditioned resource than as a uniform increase in time-series competence. This distinction changes how time-series representations should be evaluated. Structural accessibility, predictive utility, and evidence responsiveness are not interchangeable. A probe measures what its supervision and readout can recover, but not whether the same representation supports another decision target or output interface. Paired evidence families add a complementary requirement: answers must change when the queried fact changes and remain stable when it does not. Each interface should therefore be evaluated on its intended use: numerical prediction, expert selection, or responses to controlled evidence changes. Within the stated models, inputs, expert bank, and training budgets, the matched controls identify when pretrained weights alter behavior under fixed architecture and data conditions. The real-data analysis extends this attribution to 42 source groups across four domains through a half-window offset edit, characterizing behavioral contributions without making a claim about a shared internal mechanism.",
+      "index": 0.4859748544198023,
+      "categories": [
+        1.2795911905764799,
+        0.4100069191680205,
+        0.27139557069900727,
+        0.46648028881398157,
+        0.4430819271732194,
+        0.04529323008810545
+      ],
+      "detector": {
+        "score": 1.0
+      }
+    },
+    "revised": {
+      "text": "Our results lead us to reject the idea that the benefit of pretraining is a scalar. A pretrained backbone can make process structure more accessible and lose that advantage under future-optimal expert selection, yet still reduce numerical forecasting error. Similarly, behavior responds to changes in evidence with a task-specific head but not with a shared question-conditioned scorer. Pretraining therefore helps some decisions but not others, and it does not uniformly improve time-series competence.\n\nThis view also changes how time-series representations should be evaluated, since structural accessibility, predictive utility, and evidence responsiveness are not interchangeable. A probe measures what can be recovered with a particular supervision signal and head. It does not measure whether the probed representation supports another decision target or output interface. Paired evidence families impose a further requirement. The answer must change when the queried fact changes and stay fixed otherwise.\n\nWe should therefore test each interface on the task it is designed for, whether numerical prediction, expert selection, or responses to controlled changes in evidence. We compare pretrained backbones with randomly initialized backbones of the same architecture on the same data. Within our models, inputs, expert bank, and training budgets, these comparisons identify when pretrained weights change behavior. On real data, a half-window offset edit extends this attribution to 42 source groups across four domains. This analysis characterizes contributions to behavior without claiming a shared internal mechanism.",
+      "index": 0.39259885121626487,
+      "categories": [
+        1.2097449299038299,
+        0.23111474812659052,
+        0.24782073419268227,
+        0.1723465914987471,
+        0.5571444889536017,
+        -0.06257838537786213
+      ],
+      "detector": {
+        "score": 1.0
+      }
+    }
+  },
+  "demo2_saturation": {
+    "pair": [
+      "original",
+      "revised"
+    ],
+    "examples": {
+      "original": [
+        [
+          [
+            19,
+            55
+          ]
+        ],
+        [
+          [
+            678,
+            834
+          ]
+        ],
+        [
+          [
+            501,
+            578
+          ]
+        ],
+        [
+          [
+            880,
+            900
+          ],
+          [
+            1043,
+            1054
+          ]
+        ],
+        [
+          [
+            1314,
+            1534
+          ]
+        ],
+        [
+          [
+            835,
+            978
+          ],
+          [
+            979,
+            1129
+          ]
+        ]
+      ],
+      "revised": [
+        [
+          [
+            30,
+            82
+          ]
+        ],
+        [
+          [
+            686,
+            879
+          ]
+        ],
+        [
+          [
+            505,
+            586
+          ]
+        ],
+        [
+          [
+            922,
+            945
+          ],
+          [
+            1085,
+            1104
+          ]
+        ],
+        [
+          [
+            1424,
+            1629
+          ]
+        ],
+        [
+          [
+            880,
+            1013
+          ],
+          [
+            1015,
+            1182
+          ]
+        ]
+      ]
+    },
+    "relations": {
+      "original": "Evaluation",
+      "revised": "Elaboration"
+    }
+  }
+}

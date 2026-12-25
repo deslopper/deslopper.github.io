@@ -1,7 +1,7 @@
 document.querySelectorAll('[data-copy]').forEach(button => {
   button.hidden = false;
   const label = button.textContent;
-  const source = button.previousElementSibling;
+  const source = document.getElementById(button.dataset.copy) || button.previousElementSibling;
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(source.textContent);

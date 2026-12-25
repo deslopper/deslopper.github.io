@@ -2,14 +2,23 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deslopper · Writing in context</title>
 <meta name="description" content="Deslopper is a training-free, open-source, interpretable, in-context framework to deslop your text.">
-<link rel="stylesheet" href="landing.css?v=4c43b79f6f21"><script src="landing.js?v=90a0e6120f44" defer></script></head><body id="top">
+<link rel="stylesheet" href="landing.css?v=4c43b79f6f21"><link rel="stylesheet" href="/project.css"><link rel="stylesheet" href="/showcase/sections.css?v=0fe8b3d63a0a">
+<script defer src="/plugins/copy.js?v=a649dc0b7501"></script><script type="module" src="/showcase/sections.js?v=0814a92ad84e"></script><script src="landing.js?v=90a0e6120f44" defer></script></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap masthead"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a>
 <nav aria-label="Main navigation"><a href="/plugins/">Plugins</a><a href="https://arxiv.org/abs/2612.41139">Paper</a><a href="#citation">Cite</a><a href="/results/">Results</a></nav></header>
 <main id="main"><section class="wrap hero" aria-labelledby="headline">
 <div class="hero-copy"><h1 id="headline">Deslopper is a training-free, open-source, interpretable, in-context framework to <em>deslop your text.</em></h1></div>
 <p class="reference-statement"><strong class="statement-lead">Slop is not an inherent property of text.</strong> “Load-bearing,” “provenance” and “gating” can sound ordinary in a code review and out of place in a pure mathematics paper. Without a <strong>reference corpus</strong> of texts from the same field and task, a black-box score cannot tell you which words belong.</p>
-<div class="actions"><a class="button" href="#detectors" data-one-word>Don't trust black box detectors <span aria-hidden="true">↓</span></a><a class="button" href="#revision">How Deslopper Works <span aria-hidden="true">↓</span></a><a class="button" href="#slop-index">Slop Index: Interpretable metric <span aria-hidden="true">↓</span></a><a class="button" href="#try">Try the slop index <span aria-hidden="true">↓</span></a></div>
+<div class="actions">
+<a class="button" href="#detectors" data-one-word>Don't trust black box detectors <span aria-hidden="true">↓</span></a>
+<a class="button" href="#slop-index">Deslopper's Slop Index: Interpretable metric <span aria-hidden="true">↓</span></a>
+<a class="button" href="#try">Try the slop index on your text <span aria-hidden="true">↓</span></a>
+<a class="button" href="#revision">Deslopper's C2F rewriting <span aria-hidden="true">↓</span></a>
+<a class="button" href="#models">Results: Small is good <span aria-hidden="true">↓</span></a>
+<a class="button" href="#properties">Comparison with other approaches <span aria-hidden="true">↓</span></a>
+<a class="button" href="#integrate">Integrate with your agents <span aria-hidden="true">↓</span></a>
+</div>
 </section>
 <section class="wrap block" id="detectors" aria-labelledby="detector-heading"><div class="section-head">
 <div><p class="kicker">Black-box detectors</p><h2 id="detector-heading">Don't trust black box detectors</h2></div>
@@ -77,6 +86,56 @@ This <mark>view also</mark> changes how time-series representations should be ev
 </div>
 </div></div>
 <details class="appendix"><summary>What happens with GPTZero?</summary><div class="appendix-body"><p>Replacing “Finally” with “Lastly” changes GPTZero’s AI probability for the edited sentence from 97.9% to 51.6%. The sentence immediately before the edit keeps the same wording. Its AI probability drops from 95.6% to 52.9%.</p><a href="media/gptzero.webp?v=498f6e623298" data-figure data-title="GPTZero sentence scores" data-caption="Replacing “Finally” with “Lastly” changes GPTZero’s AI probability for the edited sentence from 97.9% to 51.6%." data-description="Both passages with their complete GPTZero sentence scores." class="figure-link" aria-label="View paper figure for GPTZero sentence scores">View paper figure ↗</a></div></details></section>
+<section class="wrap block showcase" id="slop-index" aria-labelledby="index-heading">
+<noscript><p><a href="/features/">Browse the linguistic features</a></p></noscript>
+<p data-load-error hidden>The interactive data could not be loaded. <a href="/features/">Browse the linguistic features</a>.</p>
+<div class="section-head">
+          <div>
+            <h2 id="index-heading">Inside the Slop Index</h2>
+            <p id="sat-intro"></p>
+          </div>
+        </div>
+<div class="paper-card">
+          <div class="panel-heading">
+            <div>
+              <h3>Score saturation</h3>
+              <p>Pangram gives both passages its highest AI fraction.</p>
+            </div>
+            <div class="segments" id="sat-toggle" aria-label="Select passage"></div>
+          </div>
+          <div id="index-saturation"></div>
+        </div>
+<div class="section-head subhead">
+          <div><h3>How writing changes across years and fields</h3></div>
+        </div>
+<div class="era-grid">
+          <article class="paper-card pad">
+            <h4>Writing across years</h4>
+            <div id="era-shifts"></div>
+            <hr>
+            <h5>Words and punctuation in arXiv papers</h5>
+            <p id="term-note"></p>
+            <div class="filters" id="terms" aria-label="Select an expression"></div>
+            <div id="term-chart"></div>
+          </article>
+          <article class="paper-card pad">
+            <h4>Choose a reference corpus</h4>
+            <p>
+              Compare how often the same constructions appear in research papers
+              and code reviews.
+            </p>
+            <div class="segments" id="domain-toggle" aria-label="Reference corpus"></div>
+            <div id="domain-chart"></div>
+          </article>
+        </div>
+<a class="textlink feature-link" href="/features/">Browse the linguistic features ↗</a>
+</section>
+<section id="try" class="wrap block index-demo" aria-labelledby="try-heading"><h2 id="try-heading">Try the slop index</h2>
+<p>Paste a paragraph in English to compare its style with the academic machine learning reference corpus. Hugging Face processes your text and returns its slop index. The first score after the service wakes can take about a minute.</p>
+<iframe class="score-frame" title="Calculate the slop index for your paragraph" src="https://billburr-deslopper-slop-index.hf.space/" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<p><a class="textlink" href="https://billburr-deslopper-slop-index.hf.space/">Open the scorer on its own page</a></p>
+<p>Expand either example to read the passage behind its score.</p><details class="saved-score"><summary>Original passage <span>Slop index <b>0.486</b></span></summary><p>The results reject a scalar view of pretraining benefit. The same pretrained backbone can make process structure more accessible, lose that advantage under future-optimal expert selection, and still support lower numerical forecasting error. Evidence-sensitive behavior likewise appears under a task-specific readout but not under a shared question-conditioned scorer. Pretraining is therefore better understood as a decision-conditioned resource than as a uniform increase in time-series competence. This distinction changes how time-series representations should be evaluated. Structural accessibility, predictive utility, and evidence responsiveness are not interchangeable. A probe measures what its supervision and readout can recover, but not whether the same representation supports another decision target or output interface. Paired evidence families add a complementary requirement: answers must change when the queried fact changes and remain stable when it does not. Each interface should therefore be evaluated on its intended use: numerical prediction, expert selection, or responses to controlled evidence changes. Within the stated models, inputs, expert bank, and training budgets, the matched controls identify when pretrained weights alter behavior under fixed architecture and data conditions. The real-data analysis extends this attribution to 42 source groups across four domains through a half-window offset edit, characterizing behavioral contributions without making a claim about a shared internal mechanism.</p></details><details class="saved-score"><summary>Revised passage <span>Slop index <b>0.118</b></span></summary><p>Our results argue against treating the benefit of pretraining as a single quantity. In our forecasting experiments, a given pretrained model can make the structure of the process easier to identify and still give smaller error on numerical forecasts, although it can lose that advantage when training labels select the future-optimal expert. Moreover, sensitivity to modified evidence appears with a task-specific linear classifier but not with a question-conditioned scorer common to all tasks. Thus, pretraining acts as a resource for particular decisions, not as a general improvement in competence on time-series tasks. Since pretraining helps some decisions and not others, evaluating time-series representations must treat access to process structure, forecasting performance, and responsiveness to modified inputs as different properties. A probing classifier measures what can be extracted with a given supervision signal and prediction head, not how the representation performs for another decision or output mechanism. In evidence families with original and modified inputs, model predictions must shift when the tested property is modified and stay constant when it is not; for this reason, each output mechanism needs to be tested on the task it is meant to perform (numerical prediction, choosing an expert, or responding to controlled modifications of the input). For the models, inputs, set of experts, and training budgets considered here, comparing pretrained weights with randomly initialized models that keep the architecture and data constant shows when pretraining affects behavior. In our real-data analysis, we extend this attribution to 42 source groups in four domains by applying a constant offset to either part of the observation window divided at the midpoint, so the experiment describes behavioral contributions and makes no assertion about a common internal mechanism.</p></details><p>To keep your text on your computer, <a class="textlink" href="downloads/deslopper-score.zip" download>download the local scorer (Docker, ZIP)</a>.</p>
+</section>
 <section id="revision" class="revision-band" aria-labelledby="revision-heading"><div class="wrap">
 <div class="section-head"><div><p class="kicker">Coarse-to-fine revision</p><h2 id="revision-heading">How Deslopper edits.</h2></div><p class="intro">Deslopper revises completed passages through <em>coarse-to-fine revision</em>, running five ordered passes from argument structure, grounded clarification, and discourse flow down to sentence construction and word choice while verifying scientific commitments at each step.</p></div>
 <fieldset class="stage-group"><legend class="sr">Choose a comparison</legend><div class="stage-shell"><input class="stage-choice sr" type="radio" name="pass" id="pass-0" aria-controls="comparison-0" checked><label class="stage-label" for="pass-0">Original and revised passage</label><input class="stage-choice sr" type="radio" name="pass" id="pass-1" aria-controls="comparison-1"><label class="stage-label" for="pass-1">1. Argument structure</label><input class="stage-choice sr" type="radio" name="pass" id="pass-2" aria-controls="comparison-2"><label class="stage-label" for="pass-2">2. Grounded clarification</label><input class="stage-choice sr" type="radio" name="pass" id="pass-3" aria-controls="comparison-3"><label class="stage-label" for="pass-3">3. Discourse flow</label><input class="stage-choice sr" type="radio" name="pass" id="pass-4" aria-controls="comparison-4"><label class="stage-label" for="pass-4">4. Sentence construction</label><input class="stage-choice sr" type="radio" name="pass" id="pass-5" aria-controls="comparison-5"><label class="stage-label" for="pass-5">5. Word choice</label>
@@ -111,19 +170,131 @@ This <mark>view also</mark> changes how time-series representations should be ev
 <article><div class="cardhead"><h3>Revised passage (pass 5)</h3><dl class="scores"><div><dt>Slop index</dt><dd>0.177</dd></div><div><dt>Pangram label</dt><dd>Human</dd></div><div><dt>Pangram AI fraction</dt><dd>&lt;0.1%</dd></div><div><dt>AI-assisted fraction</dt><dd>0%</dd></div><div><dt>Human fraction</dt><dd>100%</dd></div></dl></div><p class="probability">Pangram AI probability by span</p><div class="chips"><span class="chip pan-human">1 · Human · &lt;0.1%</span><span class="chip pan-human">2 · Human · &lt;0.1%</span></div><p class="passage"><span data-n="1" data-start="0" data-end="998" class="window pan-human" title="Span 1 · Human · AI probability &lt;0.1%">We study the <mark>hidden</mark> representations and computations that looped Transformers learn for the in-context prediction of stochastic linear dynamical systems. When pretrained on diverse next-state prediction tasks (without <mark>imposing</mark> equivariance constraints), these Transformers develop approximate spectral degeneracies and <mark>a common form across their operators</mark>. Both patterns can be accounted for by a <mark>single</mark> representation of orthogonal coordinate transformations <mark>in the hidden space</mark>, under which compact core matrices <mark>determine</mark> the operators of the network. The computational skeleton obtained by projecting the trained parameters onto this <mark>representation has</mark> outputs and predictive performance <mark>close to those</mark> of the original network; moreover, <mark>under a</mark> given <mark>first-iteration attention scheme</mark>, <mark>those extracted</mark> core matrices predict <mark>for</mark> new input dimensions and longer contexts without <mark>further training</mark>. <mark>Such a</mark> compact <mark>representation makes</mark> the computation <mark>of the network</mark> easier to interpret and analyze.</span><span data-n="2" data-start="998" data-end="1085" class="window pan-human" title="Span 2 · Human · AI probability &lt;0.1%"> It also connects the <mark>arrangement</mark> of the <mark>hidden states</mark> to <mark>both prediction</mark> and <mark>transfer</mark>.</span></p></article>
 </div></section></div></fieldset>
 </div></section>
-<section id="slop-index" class="wrap block" aria-labelledby="index-heading"><div class="index-layout">
-<div><h2 id="index-heading">Slop Index: Interpretable metric</h2><p>For these passages, the reference is 2022 arXiv writing in computational linguistics, computer vision and machine learning. The slop index averages six categories of linguistic features, including word choice and sentence structure. A higher index means a larger average shift in the direction associated with later papers.</p><a class="textlink" href="features/">Browse the linguistic features ↗</a></div>
-<table class="categories"><caption>Category scores for the passages in <a href="#try">Try the slop index</a></caption><thead><tr><th scope="col">Linguistic features</th><th scope="col">Original</th><th scope="col">Revised</th></tr></thead><tbody><tr><th scope="row">Word choice</th><td>1.280</td><td>0.960</td></tr><tr><th scope="row">Syntax and clause structure</th><td>0.410</td><td>0.088</td></tr><tr><th scope="row">Discourse and paragraphs</th><td>0.271</td><td>−0.184</td></tr><tr><th scope="row">Punctuation and formatting</th><td>0.466</td><td>0.040</td></tr><tr><th scope="row">Rhythm and readability</th><td>0.443</td><td>−0.307</td></tr><tr><th scope="row">Discourse trees</th><td>0.045</td><td>0.111</td></tr></tbody><tfoot><tr><th scope="row">Slop index</th><td>0.486</td><td>0.118</td></tr></tfoot></table></div></section>
-<section id="try" class="wrap block index-demo" aria-labelledby="try-heading"><h2 id="try-heading">Try the slop index</h2>
-<p>Paste a paragraph in English to compare its style with the academic machine learning reference corpus. Hugging Face processes your text and returns its slop index. The first score after the service wakes can take about a minute.</p>
-<iframe class="score-frame" title="Calculate the slop index for your paragraph" src="https://billburr-deslopper-slop-index.hf.space/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-<p><a class="textlink" href="https://billburr-deslopper-slop-index.hf.space/">Open the scorer on its own page</a></p>
-<p>Expand either example to read the passage behind its score.</p><details class="saved-score"><summary>Original passage <span>Slop index <b>0.486</b></span></summary><p>The results reject a scalar view of pretraining benefit. The same pretrained backbone can make process structure more accessible, lose that advantage under future-optimal expert selection, and still support lower numerical forecasting error. Evidence-sensitive behavior likewise appears under a task-specific readout but not under a shared question-conditioned scorer. Pretraining is therefore better understood as a decision-conditioned resource than as a uniform increase in time-series competence. This distinction changes how time-series representations should be evaluated. Structural accessibility, predictive utility, and evidence responsiveness are not interchangeable. A probe measures what its supervision and readout can recover, but not whether the same representation supports another decision target or output interface. Paired evidence families add a complementary requirement: answers must change when the queried fact changes and remain stable when it does not. Each interface should therefore be evaluated on its intended use: numerical prediction, expert selection, or responses to controlled evidence changes. Within the stated models, inputs, expert bank, and training budgets, the matched controls identify when pretrained weights alter behavior under fixed architecture and data conditions. The real-data analysis extends this attribution to 42 source groups across four domains through a half-window offset edit, characterizing behavioral contributions without making a claim about a shared internal mechanism.</p></details><details class="saved-score"><summary>Revised passage <span>Slop index <b>0.118</b></span></summary><p>Our results argue against treating the benefit of pretraining as a single quantity. In our forecasting experiments, a given pretrained model can make the structure of the process easier to identify and still give smaller error on numerical forecasts, although it can lose that advantage when training labels select the future-optimal expert. Moreover, sensitivity to modified evidence appears with a task-specific linear classifier but not with a question-conditioned scorer common to all tasks. Thus, pretraining acts as a resource for particular decisions, not as a general improvement in competence on time-series tasks. Since pretraining helps some decisions and not others, evaluating time-series representations must treat access to process structure, forecasting performance, and responsiveness to modified inputs as different properties. A probing classifier measures what can be extracted with a given supervision signal and prediction head, not how the representation performs for another decision or output mechanism. In evidence families with original and modified inputs, model predictions must shift when the tested property is modified and stay constant when it is not; for this reason, each output mechanism needs to be tested on the task it is meant to perform (numerical prediction, choosing an expert, or responding to controlled modifications of the input). For the models, inputs, set of experts, and training budgets considered here, comparing pretrained weights with randomly initialized models that keep the architecture and data constant shows when pretraining affects behavior. In our real-data analysis, we extend this attribution to 42 source groups in four domains by applying a constant offset to either part of the observation window divided at the midpoint, so the experiment describes behavioral contributions and makes no assertion about a common internal mechanism.</p></details><p>To keep your text on your computer, <a class="textlink" href="downloads/deslopper-score.zip" download>download the local scorer (Docker, ZIP)</a>.</p>
+<section class="wrap block showcase" id="models" aria-labelledby="models-heading">
+<noscript><p><a href="/results/">View the model results</a></p></noscript>
+<p data-load-error hidden>The interactive data could not be loaded. <a href="/results/">View the model results</a>.</p>
+<div class="section-head">
+          <div>
+            <h2 id="models-heading">How the editing models compare</h2>
+            <p id="cohort"></p>
+          </div>
+        </div>
+<div class="paper-card pad">
+          <div class="model-controls">
+            <div class="segments" id="chart-toggle" aria-label="Chart type"></div>
+            <label>Model
+              <select id="model-select"></select></label>
+          </div>
+          <div class="model-layout">
+            <div id="model-plot"></div>
+            <article id="model-values"></article>
+          </div>
+          <p id="model-baseline" class="fine"></p>
+        </div>
 </section>
-<section class="wrap block" id="citation" aria-labelledby="citation-heading">
-<h2 id="citation-heading">Cite Deslopper</h2>
-<p>Siva Rajesh Kasa, Santhosh Kumar Kasa, and Owais Makroo. <a href="https://arxiv.org/abs/2612.41139"><cite>Deslopper</cite></a>. arXiv:2612.41139 [cs.CL], 2026.</p>
-<details><summary>BibTeX</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>@misc{kasa2026deslopper,
+<section class="wrap block showcase" id="properties" aria-labelledby="properties-heading">
+<noscript><p><a href="https://arxiv.org/pdf/2612.41139">Read Table 1 in the paper</a></p></noscript>
+<p data-load-error hidden>The interactive data could not be loaded. <a href="https://arxiv.org/pdf/2612.41139">Read Table 1 in the paper</a>.</p>
+<div class="section-head">
+          <div>
+            <h2 id="properties-heading">What each tool can tell you</h2>
+            <p>Select a property to see how the paper defines it.</p>
+          </div>
+          <small>Table 1</small>
+        </div>
+<div class="filters" id="table-filters" aria-label="Filter properties"></div>
+<div id="table-view" class="tablewrap" tabindex="0" aria-label="Comparison table"></div>
+</section>
+<section class="wrap block integration" id="integrate" aria-labelledby="integrate-heading">
+<header class="page-head">
+<h2 id="integrate-heading">Use Deslopper with your agent</h2>
+<p>Codex, Claude Code and Antigravity can all use Deslopper to find reference passages, score prose and revise a complete document.</p>
+</header>
+<section class="install-prompt" aria-labelledby="agent">
+<h3 id="agent">Paste this into your agent</h3>
+<div class="copyblock">
+<p class="prompt">Install the Deslopper plugin for this coding agent using https://deslopper.github.io/plugins/install.md. Use the academic ML reference and show me one published comparison paragraph about prediction error to check the installation.</p><button type="button" hidden class="copy-control" data-copy>Copy setup prompt</button>
+</div><a class="textlink" href="/plugins/install.md">Read the setup instructions</a>
+</section>
+<section class="guide">
+<h3>Install it yourself</h3>
+<ol class="instructions">
+<li>
+<h4>Get the release</h4>
+<p>Use Python 3.11 or 3.12 and Git. From the directory where you want to keep Deslopper, run the commands below in a virtual environment.</p>
+<details class="venv">
+<summary>Create a virtual environment</summary>
+<p>Run <code>python -m venv .venv</code>. On macOS or Linux, activate it with <code>source .venv/bin/activate</code>. In Windows PowerShell, run <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+</details>
+<div class="copyblock">
+<pre><code>git clone --branch v0.4.0rc1 --depth 1 https://github.com/deslopper/deslopper.git
+python -m pip install "./deslopper[hub]"</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
+</div></li>
+<li>
+<h4>Connect your agent</h4>
+<p>Choose your client and run its commands from the same directory.</p>
+<div class="clients">
+<details name="client">
+<summary>Codex</summary>
+<div class="copyblock">
+<pre><code>codex plugin marketplace add ./deslopper/plugins/native
+codex plugin add deslopper@deslopper-tools</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
+</div></details>
+<details name="client">
+<summary>Claude Code</summary>
+<div class="copyblock">
+<pre><code>claude plugin marketplace add ./deslopper/plugins/native
+claude plugin install deslopper@deslopper-tools</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
+</div></details>
+<details name="client">
+<summary>Antigravity</summary>
+<div class="copyblock">
+<pre><code>agy plugin install ./deslopper/plugins/native</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
+</div></details>
+</div></li>
+<li>
+<h4>Load the academic reference</h4>
+<p>For a first installation, download the published reference passages and word lists.</p>
+<div class="copyblock">
+<pre><code>deslopper setup --reference-mode academic_ml
+deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
+deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
+</div></li>
+<li>
+<h4>Try a reference lookup</h4>
+<p>This saves one comparison passage and its source in <code>example.json</code>.</p>
+<div class="copyblock">
+<pre><code>deslopper retrieve "prediction error" --role comparison --limit 1 --out example.json</code></pre><button type="button" hidden class="copy-control" data-copy>Copy command</button>
+</div></li>
+</ol></section>
+<section class="guide">
+<h3>Revise a document</h3>
+<p>Start a new agent session in your writing project. For whole-document revision, Deslopper also needs its language-analysis models and access to your chosen model provider.</p>
+<div class="copyblock">
+<p class="prompt">Use Deslopper to prepare the language-analysis models and revise paper.txt against the academic ML reference. Keep every claim, number and qualification. Save the revised document separately.</p><button type="button" hidden class="copy-control" data-copy>Copy revision prompt</button>
+</div>
+<p><a class="textlink" href="https://github.com/deslopper/deslopper/tree/v0.4.0rc1#revise-a-complete-document">Full editor setup</a> · <a class="textlink" href="/#try">Score a paragraph online</a></p>
+</section>
+<section id="citation" class="showcase" aria-labelledby="use-heading">
+        <div class="section-head"><h3 id="use-heading">Use Deslopper</h3></div>
+        <div class="era-grid">
+          <article class="paper-card pad">
+            <div class="row">
+              <h4>Install the CLI</h4>
+              <button data-copy="cli" hidden="">Copy</button>
+            </div>
+            <pre id="cli">git clone https://github.com/deslopper/deslopper.git
+cd deslopper
+python -m pip install ".[analysis,hub]"</pre>
+            <a href="https://github.com/deslopper/deslopper#first-setup">Reference data and first setup ↗</a>
+          </article>
+          <article class="paper-card pad">
+            <div class="row">
+              <h4>Paper citation</h4>
+              <button data-copy="bib" hidden="">Copy</button>
+            </div>
+            <p>Siva Rajesh Kasa, Santhosh Kumar Kasa, and Owais Makroo. <a href="https://arxiv.org/abs/2612.41139"><cite>Deslopper</cite></a>. arXiv:2612.41139 [cs.CL], 2026.</p>
+<pre id="bib">@misc{kasa2026deslopper,
       title={Deslopper},
       author={Siva Rajesh Kasa and Santhosh Kumar Kasa and Owais Makroo},
       year={2026},
@@ -131,8 +302,10 @@ This <mark>view also</mark> changes how time-series representations should be ev
       archivePrefix={arXiv},
       primaryClass={cs.CL},
       url={https://arxiv.org/abs/2612.41139},
-}</code></pre></details>
-<p><a class="textlink" href="/CITATION.bib" download>Download BibTeX</a></p>
+}</pre>
+          <a class="textlink" href="/CITATION.bib" download>Download BibTeX</a></article>
+        </div>
+      </section>
 </section>
 </main>
 <footer id="figures" class="wrap"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a><div class="links"><a href="/results/">Results</a><a href="features/">Linguistic features</a><a href="#revision">Passage walkthrough</a><a href="https://github.com/deslopper">GitHub ↗</a></div></footer>
