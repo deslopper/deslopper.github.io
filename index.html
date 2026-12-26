@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deslopper · Writing in context</title>
-<meta name="description" content="Deslopper is a training-free, open-source, interpretable, in-context framework to deslop your text.">
+<meta name="description" content="Deslopper is a training-free, source-available, interpretable, in-context framework to deslop your text.">
 <link rel="stylesheet" href="landing.css?v=4c43b79f6f21"><link rel="stylesheet" href="/project.css"><link rel="stylesheet" href="/showcase/sections.css?v=0fe8b3d63a0a">
 <script defer src="/plugins/copy.js?v=a649dc0b7501"></script><script type="module" src="/showcase/sections.js?v=0814a92ad84e"></script><script src="landing.js?v=90a0e6120f44" defer></script></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap masthead"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a>
 <nav aria-label="Main navigation"><a href="/plugins/">Plugins</a><a href="https://arxiv.org/abs/2612.41139">Paper</a><a href="#citation">Cite</a><a href="/results/">Results</a></nav></header>
 <main id="main"><section class="wrap hero" aria-labelledby="headline">
-<div class="hero-copy"><h1 id="headline">Deslopper is a training-free, open-source, interpretable, in-context framework to <em>deslop your text.</em></h1></div>
+<div class="hero-copy"><h1 id="headline">Deslopper is a training-free, source-available, interpretable, in-context framework to <em>deslop your text.</em></h1></div>
 <p class="reference-statement"><strong class="statement-lead">Slop is not an inherent property of text.</strong> “Load-bearing,” “provenance” and “gating” can sound ordinary in a code review and out of place in a pure mathematics paper. Without a <strong>reference corpus</strong> of texts from the same field and task, a black-box score cannot tell you which words belong.</p>
 <div class="actions">
 <a class="button" href="#detectors" data-one-word>Don't trust black box detectors <span aria-hidden="true">↓</span></a>
@@ -227,7 +227,8 @@ This <mark>view also</mark> changes how time-series representations should be ev
 <p>Run <code>python -m venv .venv</code>. On macOS or Linux, activate it with <code>source .venv/bin/activate</code>. In Windows PowerShell, run <code>.\.venv\Scripts\Activate.ps1</code>.</p>
 </details>
 <div class="copyblock">
-<pre><code>git clone --branch v0.4.0rc1 --depth 1 https://github.com/deslopper/deslopper.git
+<p>Deslopper is available for noncommercial use only. <a href="https://github.com/deslopper/deslopper/blob/v0.4.0rc2/LICENSE">License</a></p>
+<pre><code>git clone --branch v0.4.0rc2 --depth 1 https://github.com/deslopper/deslopper.git
 python -m pip install "./deslopper[hub]"</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
 </div></li>
 <li>
@@ -257,8 +258,8 @@ claude plugin install deslopper@deslopper-tools</code></pre><button type="button
 <p>For a first installation, download the published reference passages and word lists.</p>
 <div class="copyblock">
 <pre><code>deslopper setup --reference-mode academic_ml
-deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
-deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
+deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision 622acc1f94eee95a65f1ba76aefcd25cb9607be0
+deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision 622acc1f94eee95a65f1ba76aefcd25cb9607be0</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
 </div></li>
 <li>
 <h4>Try a reference lookup</h4>
@@ -273,7 +274,7 @@ deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision ac1c701c31
 <div class="copyblock">
 <p class="prompt">Use Deslopper to prepare the language-analysis models and revise paper.txt against the academic ML reference. Keep every claim, number and qualification. Save the revised document separately.</p><button type="button" hidden class="copy-control" data-copy>Copy revision prompt</button>
 </div>
-<p><a class="textlink" href="https://github.com/deslopper/deslopper/tree/v0.4.0rc1#revise-a-complete-document">Full editor setup</a> · <a class="textlink" href="/#try">Score a paragraph online</a></p>
+<p><a class="textlink" href="https://github.com/deslopper/deslopper/tree/v0.4.0rc2#revise-a-complete-document">Full editor setup</a> · <a class="textlink" href="/#try">Score a paragraph online</a></p>
 </section>
 <section id="citation" class="showcase" aria-labelledby="use-heading">
         <div class="section-head"><h3 id="use-heading">Use Deslopper</h3></div>
@@ -308,7 +309,7 @@ python -m pip install ".[analysis,hub]"</pre>
       </section>
 </section>
 </main>
-<footer id="figures" class="wrap"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a><div class="links"><a href="/results/">Results</a><a href="features/">Linguistic features</a><a href="#revision">Passage walkthrough</a><a href="https://github.com/deslopper">GitHub ↗</a></div></footer>
+<footer id="figures" class="wrap"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a><div class="links"><a href="https://github.com/deslopper/deslopper/blob/v0.4.0rc2/LICENSE">Noncommercial use only</a><a href="/results/">Results</a><a href="features/">Linguistic features</a><a href="#revision">Passage walkthrough</a><a href="https://github.com/deslopper">GitHub ↗</a></div></footer>
 <dialog id="figure-viewer" aria-labelledby="figure-title" aria-describedby="figure-caption">
 <div class="dialog-head"><h2 id="figure-title">Figure</h2><div class="dialog-tools"><button type="button" data-size>Actual size</button><button type="button" data-close>Close</button></div></div>
 <div class="dialog-image" tabindex="0" role="region" aria-label="Figure"><img alt=""></div><p class="caption" id="figure-caption"></p></dialog>

@@ -2,10 +2,12 @@
 
 Use the instructions for the client that is running. The public release supports Python 3.11 and 3.12. Use a virtual environment for the installation. Keep the clone at a stable location so the local plugin marketplace stays available.
 
+Deslopper is available for noncommercial use only. [License](https://github.com/deslopper/deslopper/blob/v0.4.0rc2/LICENSE)
+
 ## Install the shared command
 
 ```sh
-git clone --branch v0.4.0rc1 --depth 1 https://github.com/deslopper/deslopper.git
+git clone --branch v0.4.0rc2 --depth 1 https://github.com/deslopper/deslopper.git
 python -m pip install "./deslopper[hub]"
 ```
 
@@ -37,8 +39,8 @@ The example uses the academic ML reference. If an existing Deslopper configurati
 
 ```sh
 deslopper setup --reference-mode academic_ml
-deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
-deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
+deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision 622acc1f94eee95a65f1ba76aefcd25cb9607be0
+deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision 622acc1f94eee95a65f1ba76aefcd25cb9607be0
 ```
 
 From the writing project, retrieve a real reference passage. Show the passage, its paper identifier and its source attribution from the downloaded corpus. Choose a new output filename if example.json already exists.
@@ -57,4 +59,4 @@ deslopper rewrite paper.txt --provider PROVIDER --model MODEL --work-dir deslopp
 
 The default academic reference is the downloaded SQLite corpus. Reuse a work directory only for the same source. Read the complete source document and write the revision to a new file. The published slop index can also be tried at https://deslopper.github.io/#try.
 
-[Release README](https://github.com/deslopper/deslopper/tree/v0.4.0rc1) · [Runbook](https://github.com/deslopper/deslopper/blob/v0.4.0rc1/RUNBOOK.md) · [Plugin instructions](https://github.com/deslopper/deslopper/blob/v0.4.0rc1/plugins/native/skills/deslopper/SKILL.md)
+[Release README](https://github.com/deslopper/deslopper/tree/v0.4.0rc2) · [Runbook](https://github.com/deslopper/deslopper/blob/v0.4.0rc2/RUNBOOK.md) · [Plugin instructions](https://github.com/deslopper/deslopper/blob/v0.4.0rc2/plugins/native/skills/deslopper/SKILL.md)

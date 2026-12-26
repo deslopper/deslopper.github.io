@@ -27,7 +27,8 @@
 <p>Run <code>python -m venv .venv</code>. On macOS or Linux, activate it with <code>source .venv/bin/activate</code>. In Windows PowerShell, run <code>.&#92;.venv&#92;Scripts&#92;Activate.ps1</code>.</p>
 </details>
 <div class="copyblock">
-<pre><code>git clone --branch v0.4.0rc1 --depth 1 https://github.com/deslopper/deslopper.git
+<p>Deslopper is available for noncommercial use only. <a href="https://github.com/deslopper/deslopper/blob/v0.4.0rc2/LICENSE">License</a></p>
+<pre><code>git clone --branch v0.4.0rc2 --depth 1 https://github.com/deslopper/deslopper.git
 python -m pip install &quot;./deslopper[hub]&quot;</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
 </div></li>
 <li>
@@ -57,8 +58,8 @@ claude plugin install deslopper@deslopper-tools</code></pre><button type="button
 <p>For a first installation, download the published reference passages and word lists.</p>
 <div class="copyblock">
 <pre><code>deslopper setup --reference-mode academic_ml
-deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416
-deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision ac1c701c31c09d534d01c42c498cd41035136416</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
+deslopper fetch corpus --repo Deslopper/deslopper-corpus --revision 622acc1f94eee95a65f1ba76aefcd25cb9607be0
+deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision 622acc1f94eee95a65f1ba76aefcd25cb9607be0</code></pre><button type="button" hidden class="copy-control" data-copy>Copy commands</button>
 </div></li>
 <li>
 <h3>Try a reference lookup</h3>
@@ -73,7 +74,7 @@ deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision ac1c701c31
 <div class="copyblock">
 <p class="prompt">Use Deslopper to prepare the language-analysis models and revise paper.txt against the academic ML reference. Keep every claim, number and qualification. Save the revised document separately.</p><button type="button" hidden class="copy-control" data-copy>Copy revision prompt</button>
 </div>
-<p><a class="textlink" href="https://github.com/deslopper/deslopper/tree/v0.4.0rc1#revise-a-complete-document">Full editor setup</a> · <a class="textlink" href="/#try">Score a paragraph online</a></p>
+<p><a class="textlink" href="https://github.com/deslopper/deslopper/tree/v0.4.0rc2#revise-a-complete-document">Full editor setup</a> · <a class="textlink" href="/#try">Score a paragraph online</a></p>
 </section></main>
 <footer class="wrap"><a href="/" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a>
 <div class="links"><a href="https://github.com/deslopper/deslopper">GitHub</a><a href="https://arxiv.org/pdf/2612.41139">Paper PDF</a><a href="/#try">Try the slop index</a>
