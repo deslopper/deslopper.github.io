@@ -1,9 +1,9 @@
 nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .45em; }
 .subpage { max-width: 1120px; padding-bottom: 4rem; }
 .page-head { padding: clamp(2.8rem, 6vw, 5.2rem) 0 2.4rem; }
-.page-head h1 { font-size: clamp(3rem, 6.3vw, 5.5rem); max-width: 19ch; }
+.page-head h1 { font-size: clamp(2.15rem, 3.8vw, 3.1rem); max-width: 22ch; line-height: 1.15; letter-spacing: -.022em; }
 .page-head p, .research-chart figcaption p, .guide > p { margin-top: 1rem; max-width: 72ch; color: var(--muted); }
-.subpage h2 { font-size: clamp(2.1rem, 4vw, 3.3rem); }
+.subpage h2 { font-size: clamp(1.65rem, 2.7vw, 2.25rem); line-height: 1.18; letter-spacing: -.018em; }
 .research-chart, .guide { margin: 0; padding: clamp(1.6rem, 3.8vw, 3rem) 0; border-top: 1px solid var(--line); }
 .research-chart figcaption p { margin-bottom: 1.6rem; }
 .chart-note { font-size: .91rem; color: var(--muted); margin: 1.1rem 0; max-width: 85ch; }
@@ -61,7 +61,7 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .instructions { padding-left: 1.6rem; max-width: 58rem; }
 .instructions > li { padding-left: .5rem; margin: 1.6rem 0; }
 .instructions li::marker { color: var(--green); font-weight: 700; }
-.instructions h3 { font-size: 1.75rem; line-height: 1.2; }
+.instructions h3 { font-size: 1.3rem; line-height: 1.25; }
 .instructions li > p { color: var(--muted); margin: .35rem 0 .75rem; }
 .clients { border-top: 1px solid var(--line); }
 .clients details { border-bottom: 1px solid var(--line); }
@@ -113,7 +113,7 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
   color: var(--forest);
   text-decoration: none;
 }
-.paper-record > span { font: 2rem/1.1 var(--serif); }
+.paper-record > span { font: 650 1.45rem/1.15 var(--sans); }
 .paper-record small { font: .8rem/1.5 var(--mono); }
 .paper-record:is(:hover, :focus-visible) > span { text-decoration: underline; }
 .reader-links {

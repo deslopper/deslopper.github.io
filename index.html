@@ -1,22 +1,31 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deslopper · Writing in context</title>
-<meta name="description" content="Deslopper is a training-free, source-available, interpretable, in-context framework to deslop your text.">
-<link rel="stylesheet" href="landing.css?v=20270101a"><link rel="stylesheet" href="/project.css?v=20270101a"><link rel="stylesheet" href="/showcase/sections.css?v=0fe8b3d63a0a">
+<meta name="description" content="Find the reason why your text reads like AI slop, and rewrite it without changing the meaning.">
+<link rel="stylesheet" href="landing.css?v=20270101b"><link rel="stylesheet" href="/project.css?v=20270101b"><link rel="stylesheet" href="/showcase/sections.css?v=20270101b">
 <script defer src="/plugins/copy.js?v=a649dc0b7501"></script><script type="module" src="/showcase/sections.js?v=0814a92ad84e"></script><script src="landing.js?v=90a0e6120f44" defer></script></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="app-ribbon"><div class="wrap app-ribbon-inner"><span><strong>Live Web App:</strong> Check your writing for AI slop across 58 fields with a sentence-by-sentence report and Zero retention.</span><a class="app-ribbon-btn" href="https://deslopper.ai/">Open deslopper.ai <span aria-hidden="true">↗</span></a></div></div>
 <header class="wrap masthead"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a>
 <nav aria-label="Main navigation"><a href="/plugins/">Plugins</a><a href="/paper/">Paper</a><a href="#citation">Cite</a><a href="/results/">Results</a><a href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Beta API ↗</a><a class="nav-app-pill" href="https://deslopper.ai/">deslopper.ai <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main"><section class="wrap hero" aria-labelledby="headline">
-<div class="hero-copy"><h1 id="headline">Deslopper is a training-free, source-available, interpretable, in-context framework to <em>deslop your text.</em></h1></div>
-<p class="reference-statement"><strong class="statement-lead">Slop is not an inherent property of text.</strong> “Load-bearing,” “provenance” and “gating” can sound ordinary in a code review and out of place in a pure mathematics paper. Without a <strong>reference corpus</strong> of texts from the same field and task, a black-box score cannot tell you which words belong.</p>
+<div class="hero-copy"><h1 id="headline">Find the reason why your text reads like AI slop, and <em>rewrite it without changing the meaning.</em></h1></div>
+<div class="reference-statement hero-pillars">
+  <div class="hero-pillar">
+    <strong>1. Slop Index (Interpretable Metric)</strong>
+    <p>Estimates <b>where and by how much</b> your text reads like AI-written prose, measured against a domain-specific, human-written corpus.</p>
+  </div>
+  <div class="hero-pillar">
+    <strong>2. Guided Rewriter</strong>
+    <p>Guides your agent to <b>deslop your text</b> step by step while preserving the exact same meaning, numbers, and citations.</p>
+  </div>
+</div>
 <div class="hero-launch">
 <div class="hero-launch-main">
 <a class="button button-primary-app" href="https://deslopper.ai/">Check your writing live on deslopper.ai <span aria-hidden="true">↗</span></a>
 <a class="button button-secondary-app" href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Request Beta API Key <span aria-hidden="true">↗</span></a>
 </div>
-<p class="hero-launch-note"><strong>Zero retention.</strong> Free web app across 58 fields &mdash; your text is scored in memory and discarded immediately.</p>
+<p class="hero-launch-note"><strong>Zero retention.</strong> Free web app across 58 fields. Your text is scored in memory and discarded immediately.</p>
 </div>
 <div class="hero-jumps">
 <p class="small-label hero-jumps-label">Explore the research &amp; paper walkthrough</p>
@@ -148,9 +157,9 @@ This <mark>view also</mark> changes how time-series representations should be ev
   <div class="live-app-copy">
     <p class="live-app-lead">Paste any English passage on <strong>deslopper.ai</strong> to see how strongly your writing leans on AI-era habits compared with pre-ChatGPT (2022) human papers in your field.</p>
     <ul class="live-app-points">
-      <li><strong>58 academic and scientific fields</strong> &mdash; from machine learning, math, and physics to biology, economics, and engineering.</li>
-      <li><strong>Actionable diagnostic report</strong> &mdash; get a clear plain-English rating, six style dimensions, exact sentence hotspots, and shareable X scorecards.</li>
-      <li><strong>Zero retention.</strong> Your passage is scored in memory and discarded immediately &mdash; never saved, logged, or used to train any model.</li>
+      <li><strong>58 academic and scientific fields:</strong> from machine learning, math, and physics to biology, economics, and engineering.</li>
+      <li><strong>Actionable diagnostic report:</strong> get a clear plain-English rating, six style dimensions, exact sentence hotspots, and shareable X scorecards.</li>
+      <li><strong>Zero retention.</strong> Your passage is scored in memory and discarded immediately, never saved, logged, or used to train any model.</li>
     </ul>
     <div class="live-app-actions">
       <a class="button button-primary-app" href="https://deslopper.ai/">Check your writing on deslopper.ai <span aria-hidden="true">↗</span></a>
@@ -261,7 +270,7 @@ This <mark>view also</mark> changes how time-series representations should be ev
 <h3 id="hosted-beta-home">Fastest path: Hosted API &amp; guided rewriting (Invite-Only Beta)</h3>
 <div class="copyblock">
 <p>Skip local GPUs and large model downloads. Connect Claude Code, Codex, Antigravity, Cursor, or <code>pip install deslopper</code> to our hosted diagnostic report and guided rewriting API across 58 research fields.</p>
-<p><strong>Zero retention.</strong> Live scans and guided rewriting score your passage in memory and discard it immediately &mdash; never saved, logged, or used to train any model. Queued batch scans delete your input text the moment scoring finishes.</p>
+<p><strong>Zero retention.</strong> Live scans and guided rewriting score your passage in memory and discard it immediately, never saved, logged, or used to train any model. Queued batch scans delete your input text the moment scoring finishes.</p>
 </div><a class="textlink" href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Request a free beta API key ↗</a>
 </section>
 <section class="install-prompt" aria-labelledby="agent">

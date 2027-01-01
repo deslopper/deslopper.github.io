@@ -5,7 +5,7 @@ description: Run Deslopper's server-guided multi-round academic prose revision l
 
 # Deslopper Guided Revision Loop (`/deslopper-c2f`)
 
-**Zero retention.** Live scans and guided rewriting score your passage in memory and discard it immediately — never saved, logged, or used to train any model. Need an invite-only beta API key? Request one at https://forms.gle/aEmgmcxthP8ecQwQ8.
+**Zero retention.** Live scans and guided rewriting score your passage in memory and discard it immediately, never saved, logged, or used to train any model. Need an invite-only beta API key? Request one at https://forms.gle/aEmgmcxthP8ecQwQ8.
 
 Run Deslopper's stateless server-guided revision loop against `DESLOPPER_API_ORIGIN` (default `https://api.deslopper.ai`) using `Authorization: Bearer $SCAN_API_KEY`:
 
@@ -13,7 +13,7 @@ Run Deslopper's stateless server-guided revision loop against `DESLOPPER_API_ORI
    `POST $DESLOPPER_API_ORIGIN/v1/c2f/start` with JSON `{"text": "<passage>", "domain": "<optional arXiv field e.g. cs.LG, math.CO, physics>"}`. Save the opaque `contract_token` and keep an exact copy of the `ORIGINAL` passage (and neighboring paper context if available).
 2. **Execute guided rounds while `status` is `"next_round"` or `"retry_round"`:**
    - Follow `directive.prompt` and `next_action` strictly.
-   - Make **surgical, in-place edits** to the cited `[S#]` spans only — do not broadly paraphrase clean sentences or rotate synonyms for technical nouns.
+   - Make **surgical, in-place edits** to the cited `[S#]` spans only. Do not broadly paraphrase clean sentences or rotate synonyms for technical nouns.
    - Borrow plain finite clause linking and natural sentence rhythm from the supplied pre-2023 human grammatical anchor without copying its scientific content. Never insert causal or deductive connectives (`Thus,`, `Therefore,`, `Since`, `Because`) unless that exact causal entailment is already in the original passage, and avoid staccato repetition of the same subject noun across 3+ consecutive short sentences.
    - Never invent unstated baselines, actors, or acronym expansions; keep standard technical modifiers verbatim and insert `[ASK AUTHOR: <specific question>]` only when a genuinely undefined detail is absent from the supplied paper/passage.
    - Submit `POST $DESLOPPER_API_ORIGIN/v1/c2f/step` with JSON `{"contract_token": "<latest token>", "candidate_text": "<revised passage>"}` (if `503 scorer_busy`, respect `Retry-After` and retry). Update `contract_token` from each response.

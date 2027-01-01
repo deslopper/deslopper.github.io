@@ -9,7 +9,7 @@
   --sand: #fff0cd;
   --slate: #64748b;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
-  --serif: "Instrument Serif", Georgia, serif;
+  --serif: "DM Sans", Arial, sans-serif;
 }
 .showcase button,
 .showcase select {
@@ -64,19 +64,19 @@
 .showcase h2,
 .showcase h3,
 .showcase h4 {
-  font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.026em;
-  line-height: 1.05;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
 }
 .showcase h2 {
-  font-size: clamp(38px, 4vw, 53px);
+  font-size: clamp(1.85rem, 2.85vw, 2.5rem);
 }
 .showcase h3 {
-  font-size: 35px;
+  font-size: 1.5rem;
 }
 .showcase h4 {
-  font-size: 29px;
+  font-size: 1.22rem;
 }
 .showcase h5 {
   font-size: 16px;
@@ -668,10 +668,10 @@
 .showcase .section-head { gap: 18px; }
 .showcase .track { margin: 0; }
 #integrate > .page-head { padding-top: 0; }
-#integrate .page-head h2 { font-size: clamp(2.5rem, 4vw, 3.6rem); }
+#integrate .page-head h2 { font-size: clamp(1.85rem, 2.85vw, 2.5rem); }
 #integrate .install-prompt > h3, #integrate .guide > h3, #integrate #use-heading {
-  font: 400 clamp(2.1rem, 4vw, 3.3rem)/1.05 var(--serif);
+  font: 650 clamp(1.45rem, 2.3vw, 1.9rem)/1.2 var(--sans);
 }
-#integrate .instructions h4 { font: 400 1.75rem/1.2 var(--serif); }
+#integrate .instructions h4 { font: 650 1.2rem/1.28 var(--sans); }
 #integrate #citation { margin-top: 2rem; }
 #integrate #citation pre { overflow-wrap: anywhere; }
