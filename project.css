@@ -88,3 +88,37 @@ nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .
 .venv { margin: .5rem 0; font-size: .9rem; }
 .venv summary { cursor: pointer; color: var(--green); }
 .venv p { margin: .4rem 0; }
+
+.paper-viewer {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  margin-bottom: 2rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.paper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+}
+.paper-record {
+  display: grid;
+  gap: .3rem;
+  border-inline-start: 2px solid var(--green);
+  padding-inline-start: 1rem;
+  color: var(--forest);
+  text-decoration: none;
+}
+.paper-record > span { font: 2rem/1.1 var(--serif); }
+.paper-record small { font: .8rem/1.5 var(--mono); }
+.paper-record:is(:hover, :focus-visible) > span { text-decoration: underline; }
+.reader-links {
+  display: flex;
+  gap: 1.4rem;
+  padding: .8rem 0;
+  border-top: 1px solid var(--line);
+}
