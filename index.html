@@ -2,22 +2,33 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deslopper · Writing in context</title>
 <meta name="description" content="Deslopper is a training-free, source-available, interpretable, in-context framework to deslop your text.">
-<link rel="stylesheet" href="landing.css?v=4c43b79f6f21"><link rel="stylesheet" href="/project.css"><link rel="stylesheet" href="/showcase/sections.css?v=0fe8b3d63a0a">
+<link rel="stylesheet" href="landing.css?v=20270101a"><link rel="stylesheet" href="/project.css?v=20270101a"><link rel="stylesheet" href="/showcase/sections.css?v=0fe8b3d63a0a">
 <script defer src="/plugins/copy.js?v=a649dc0b7501"></script><script type="module" src="/showcase/sections.js?v=0814a92ad84e"></script><script src="landing.js?v=90a0e6120f44" defer></script></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<div class="app-ribbon"><div class="wrap app-ribbon-inner"><span><strong>Live Web App:</strong> Check your writing for AI slop across 58 fields with a sentence-by-sentence report and Zero retention.</span><a class="app-ribbon-btn" href="https://deslopper.ai/">Open deslopper.ai <span aria-hidden="true">↗</span></a></div></div>
 <header class="wrap masthead"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a>
-<nav aria-label="Main navigation"><a href="/plugins/">Plugins</a><a href="/paper/">Paper</a><a href="#citation">Cite</a><a href="/results/">Results</a><a href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Beta API ↗</a></nav></header>
+<nav aria-label="Main navigation"><a href="/plugins/">Plugins</a><a href="/paper/">Paper</a><a href="#citation">Cite</a><a href="/results/">Results</a><a href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Beta API ↗</a><a class="nav-app-pill" href="https://deslopper.ai/">deslopper.ai <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main"><section class="wrap hero" aria-labelledby="headline">
 <div class="hero-copy"><h1 id="headline">Deslopper is a training-free, source-available, interpretable, in-context framework to <em>deslop your text.</em></h1></div>
 <p class="reference-statement"><strong class="statement-lead">Slop is not an inherent property of text.</strong> “Load-bearing,” “provenance” and “gating” can sound ordinary in a code review and out of place in a pure mathematics paper. Without a <strong>reference corpus</strong> of texts from the same field and task, a black-box score cannot tell you which words belong.</p>
-<div class="actions">
-<a class="button" href="#detectors" data-one-word>Don't trust black box detectors <span aria-hidden="true">↓</span></a>
-<a class="button" href="#slop-index">Deslopper's Slop Index: Interpretable metric <span aria-hidden="true">↓</span></a>
-<a class="button" href="#try">Try the slop index on your text <span aria-hidden="true">↓</span></a>
-<a class="button" href="#revision">Deslopper's C2F rewriting <span aria-hidden="true">↓</span></a>
-<a class="button" href="#models">Results: Small is good <span aria-hidden="true">↓</span></a>
-<a class="button" href="#properties">Comparison with other approaches <span aria-hidden="true">↓</span></a>
-<a class="button" href="#integrate">Integrate with your agents <span aria-hidden="true">↓</span></a>
+<div class="hero-launch">
+<div class="hero-launch-main">
+<a class="button button-primary-app" href="https://deslopper.ai/">Check your writing live on deslopper.ai <span aria-hidden="true">↗</span></a>
+<a class="button button-secondary-app" href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Request Beta API Key <span aria-hidden="true">↗</span></a>
+</div>
+<p class="hero-launch-note"><strong>Zero retention.</strong> Free web app across 58 fields &mdash; your text is scored in memory and discarded immediately.</p>
+</div>
+<div class="hero-jumps">
+<p class="small-label hero-jumps-label">Explore the research &amp; paper walkthrough</p>
+<div class="actions actions-outline">
+<a class="button button-outline" href="#detectors" data-one-word>Don't trust black box detectors <span aria-hidden="true">↓</span></a>
+<a class="button button-outline" href="#slop-index">Deslopper's Slop Index <span aria-hidden="true">↓</span></a>
+<a class="button button-outline" href="#try">Live web app &amp; sample scores <span aria-hidden="true">↓</span></a>
+<a class="button button-outline" href="#revision">5-pass rewriting walkthrough <span aria-hidden="true">↓</span></a>
+<a class="button button-outline" href="#models">Results: Small is good <span aria-hidden="true">↓</span></a>
+<a class="button button-outline" href="#properties">Comparison with other tools <span aria-hidden="true">↓</span></a>
+<a class="button button-outline" href="#integrate">Integrate with your agents <span aria-hidden="true">↓</span></a>
+</div>
 </div>
 </section>
 <section class="wrap block" id="detectors" aria-labelledby="detector-heading"><div class="section-head">
@@ -130,11 +141,47 @@ This <mark>view also</mark> changes how time-series representations should be ev
         </div>
 <a class="textlink feature-link" href="/features/">Browse the linguistic features ↗</a>
 </section>
-<section id="try" class="wrap block index-demo" aria-labelledby="try-heading"><h2 id="try-heading">Try the slop index</h2>
-<p>Paste a paragraph in English to compare its style with the academic machine learning reference corpus. Hugging Face processes your text and returns its slop index. The first score after the service wakes can take about a minute.</p>
-<iframe class="score-frame" title="Calculate the slop index for your paragraph" src="https://billburr-deslopper-slop-index.hf.space/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-<p><a class="textlink" href="https://billburr-deslopper-slop-index.hf.space/">Open the scorer on its own page</a></p>
-<p>Expand either example to read the passage behind its score.</p><details class="saved-score"><summary>Original passage <span>Slop index <b>0.486</b></span></summary><p>The results reject a scalar view of pretraining benefit. The same pretrained backbone can make process structure more accessible, lose that advantage under future-optimal expert selection, and still support lower numerical forecasting error. Evidence-sensitive behavior likewise appears under a task-specific readout but not under a shared question-conditioned scorer. Pretraining is therefore better understood as a decision-conditioned resource than as a uniform increase in time-series competence. This distinction changes how time-series representations should be evaluated. Structural accessibility, predictive utility, and evidence responsiveness are not interchangeable. A probe measures what its supervision and readout can recover, but not whether the same representation supports another decision target or output interface. Paired evidence families add a complementary requirement: answers must change when the queried fact changes and remain stable when it does not. Each interface should therefore be evaluated on its intended use: numerical prediction, expert selection, or responses to controlled evidence changes. Within the stated models, inputs, expert bank, and training budgets, the matched controls identify when pretrained weights alter behavior under fixed architecture and data conditions. The real-data analysis extends this attribution to 42 source groups across four domains through a half-window offset edit, characterizing behavioral contributions without making a claim about a shared internal mechanism.</p></details><details class="saved-score"><summary>Revised passage <span>Slop index <b>0.118</b></span></summary><p>Our results argue against treating the benefit of pretraining as a single quantity. In our forecasting experiments, a given pretrained model can make the structure of the process easier to identify and still give smaller error on numerical forecasts, although it can lose that advantage when training labels select the future-optimal expert. Moreover, sensitivity to modified evidence appears with a task-specific linear classifier but not with a question-conditioned scorer common to all tasks. Thus, pretraining acts as a resource for particular decisions, not as a general improvement in competence on time-series tasks. Since pretraining helps some decisions and not others, evaluating time-series representations must treat access to process structure, forecasting performance, and responsiveness to modified inputs as different properties. A probing classifier measures what can be extracted with a given supervision signal and prediction head, not how the representation performs for another decision or output mechanism. In evidence families with original and modified inputs, model predictions must shift when the tested property is modified and stay constant when it is not; for this reason, each output mechanism needs to be tested on the task it is meant to perform (numerical prediction, choosing an expert, or responding to controlled modifications of the input). For the models, inputs, set of experts, and training budgets considered here, comparing pretrained weights with randomly initialized models that keep the architecture and data constant shows when pretraining affects behavior. In our real-data analysis, we extend this attribution to 42 source groups in four domains by applying a constant offset to either part of the observation window divided at the midpoint, so the experiment describes behavioral contributions and makes no assertion about a common internal mechanism.</p></details><p>To keep your text on your computer, <a class="textlink" href="downloads/deslopper-score.zip" download>download the local scorer (Docker, ZIP)</a>.</p>
+<section id="try" class="wrap block index-demo" aria-labelledby="try-heading">
+<p class="kicker">Live web app</p>
+<h2 id="try-heading">Check your writing on <em>deslopper.ai</em></h2>
+<div class="live-app-card">
+  <div class="live-app-copy">
+    <p class="live-app-lead">Paste any English passage on <strong>deslopper.ai</strong> to see how strongly your writing leans on AI-era habits compared with pre-ChatGPT (2022) human papers in your field.</p>
+    <ul class="live-app-points">
+      <li><strong>58 academic and scientific fields</strong> &mdash; from machine learning, math, and physics to biology, economics, and engineering.</li>
+      <li><strong>Actionable diagnostic report</strong> &mdash; get a clear plain-English rating, six style dimensions, exact sentence hotspots, and shareable X scorecards.</li>
+      <li><strong>Zero retention.</strong> Your passage is scored in memory and discarded immediately &mdash; never saved, logged, or used to train any model.</li>
+    </ul>
+    <div class="live-app-actions">
+      <a class="button button-primary-app" href="https://deslopper.ai/">Check your writing on deslopper.ai <span aria-hidden="true">↗</span></a>
+      <a class="button button-secondary-app" href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Request Beta API Key <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <a class="live-app-preview" href="https://deslopper.ai/" aria-label="Open deslopper.ai to check your own writing">
+    <div class="preview-score-box">
+      <div>
+        <span class="preview-score-title">Slop Index</span>
+        <span class="preview-score-sub">Machine Learning (cs.LG)</span>
+      </div>
+      <strong class="preview-score-num">+0.361</strong>
+    </div>
+    <div class="preview-bands" aria-hidden="true">
+      <span>Below 2022</span>
+      <span>Near 2022</span>
+      <span>Moderate</span>
+      <span class="is-active">High shift</span>
+      <span>Very high</span>
+    </div>
+    <div class="preview-bars" aria-hidden="true">
+      <div class="preview-bar-row"><span>Word choice</span><i class="p-track"><b class="p-pos" style="width:44%"></b></i><em class="p-num-pos">+1.370</em></div>
+      <div class="preview-bar-row"><span>Syntax &amp; clauses</span><i class="p-track"><b class="p-pos" style="width:22%"></b></i><em class="p-num-pos">+0.463</em></div>
+      <div class="preview-bar-row"><span>Punctuation</span><i class="p-track"><b class="p-pos" style="width:15%"></b></i><em class="p-num-pos">+0.312</em></div>
+      <div class="preview-bar-row"><span>Discourse trees</span><i class="p-track"><b class="p-neg" style="width:14%"></b></i><em class="p-num-neg">&minus;0.269</em></div>
+    </div>
+    <div class="preview-foot"><span>deslopper.ai</span><span>Click to try your own text &nearr;</span></div>
+  </a>
+</div>
+<p class="saved-intro">Or expand either saved example from the paper below to compare an original passage against its revised version:</p><details class="saved-score"><summary>Original passage <span>Slop index <b>0.486</b></span></summary><p>The results reject a scalar view of pretraining benefit. The same pretrained backbone can make process structure more accessible, lose that advantage under future-optimal expert selection, and still support lower numerical forecasting error. Evidence-sensitive behavior likewise appears under a task-specific readout but not under a shared question-conditioned scorer. Pretraining is therefore better understood as a decision-conditioned resource than as a uniform increase in time-series competence. This distinction changes how time-series representations should be evaluated. Structural accessibility, predictive utility, and evidence responsiveness are not interchangeable. A probe measures what its supervision and readout can recover, but not whether the same representation supports another decision target or output interface. Paired evidence families add a complementary requirement: answers must change when the queried fact changes and remain stable when it does not. Each interface should therefore be evaluated on its intended use: numerical prediction, expert selection, or responses to controlled evidence changes. Within the stated models, inputs, expert bank, and training budgets, the matched controls identify when pretrained weights alter behavior under fixed architecture and data conditions. The real-data analysis extends this attribution to 42 source groups across four domains through a half-window offset edit, characterizing behavioral contributions without making a claim about a shared internal mechanism.</p></details><details class="saved-score"><summary>Revised passage <span>Slop index <b>0.118</b></span></summary><p>Our results argue against treating the benefit of pretraining as a single quantity. In our forecasting experiments, a given pretrained model can make the structure of the process easier to identify and still give smaller error on numerical forecasts, although it can lose that advantage when training labels select the future-optimal expert. Moreover, sensitivity to modified evidence appears with a task-specific linear classifier but not with a question-conditioned scorer common to all tasks. Thus, pretraining acts as a resource for particular decisions, not as a general improvement in competence on time-series tasks. Since pretraining helps some decisions and not others, evaluating time-series representations must treat access to process structure, forecasting performance, and responsiveness to modified inputs as different properties. A probing classifier measures what can be extracted with a given supervision signal and prediction head, not how the representation performs for another decision or output mechanism. In evidence families with original and modified inputs, model predictions must shift when the tested property is modified and stay constant when it is not; for this reason, each output mechanism needs to be tested on the task it is meant to perform (numerical prediction, choosing an expert, or responding to controlled modifications of the input). For the models, inputs, set of experts, and training budgets considered here, comparing pretrained weights with randomly initialized models that keep the architecture and data constant shows when pretraining affects behavior. In our real-data analysis, we extend this attribution to 42 source groups in four domains by applying a constant offset to either part of the observation window divided at the midpoint, so the experiment describes behavioral contributions and makes no assertion about a common internal mechanism.</p></details><p>Prefer running offline on your own machine? <a class="textlink" href="downloads/deslopper-score.zip" download>Download the local scorer (Docker, ZIP)</a>.</p>
 </section>
 <section id="revision" class="revision-band" aria-labelledby="revision-heading"><div class="wrap">
 <div class="section-head"><div><p class="kicker">Coarse-to-fine revision</p><h2 id="revision-heading">How Deslopper edits.</h2></div><p class="intro">Deslopper revises completed passages through <em>coarse-to-fine revision</em>, running five ordered passes from argument structure, grounded clarification, and discourse flow down to sentence construction and word choice while verifying scientific commitments at each step.</p></div>
@@ -281,7 +328,7 @@ deslopper fetch evidence --repo Deslopper/deslopper-corpus --revision 622acc1f94
 <div class="copyblock">
 <p class="prompt">Use Deslopper to prepare the language-analysis models and revise paper.txt against the academic ML reference. Keep every claim, number and qualification. Save the revised document separately.</p><button type="button" hidden class="copy-control" data-copy>Copy revision prompt</button>
 </div>
-<p><a class="textlink" href="https://github.com/deslopper/deslopper/tree/v0.4.0rc2#revise-a-complete-document">Full editor setup</a> · <a class="textlink" href="/#try">Score a paragraph online</a></p>
+<p><a class="textlink" href="https://github.com/deslopper/deslopper/tree/v0.4.0rc2#revise-a-complete-document">Full editor setup</a> · <a class="textlink" href="https://deslopper.ai/">Check a passage live on deslopper.ai ↗</a></p>
 </section>
 <section id="citation" class="showcase" aria-labelledby="use-heading">
         <div class="section-head"><h3 id="use-heading">Use Deslopper</h3></div>
@@ -316,7 +363,7 @@ python -m pip install ".[analysis,hub]"</pre>
       </section>
 </section>
 </main>
-<footer id="figures" class="wrap"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a><div class="links"><a href="https://github.com/deslopper/deslopper/blob/v0.4.0rc2/LICENSE">Noncommercial use only</a><a href="/results/">Results</a><a href="features/">Linguistic features</a><a href="#revision">Passage walkthrough</a><a href="https://github.com/deslopper">GitHub ↗</a></div></footer>
+<footer id="figures" class="wrap"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a><div class="links"><a href="https://deslopper.ai/">Try deslopper.ai ↗</a><a href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Beta API ↗</a><a href="https://github.com/deslopper/deslopper/blob/v0.4.0rc2/LICENSE">Noncommercial use only</a><a href="/results/">Results</a><a href="features/">Linguistic features</a><a href="#revision">Passage walkthrough</a><a href="https://github.com/deslopper">GitHub ↗</a></div></footer>
 <dialog id="figure-viewer" aria-labelledby="figure-title" aria-describedby="figure-caption">
 <div class="dialog-head"><h2 id="figure-title">Figure</h2><div class="dialog-tools"><button type="button" data-size>Actual size</button><button type="button" data-close>Close</button></div></div>
 <div class="dialog-image" tabindex="0" role="region" aria-label="Figure"><img alt=""></div><p class="caption" id="figure-caption"></p></dialog>

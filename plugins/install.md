@@ -57,6 +57,6 @@ Start a new client session so it loads the plugin. Install the analysis dependen
 deslopper rewrite paper.txt --provider PROVIDER --model MODEL --work-dir deslopper-run --output revised-paper.txt --report revision.json
 ```
 
-The default academic reference is the downloaded SQLite corpus. Reuse a work directory only for the same source. Read the complete source document and write the revision to a new file. The published slop index can also be tried at https://deslopper.github.io/#try.
+The default academic reference is the downloaded SQLite corpus. Reuse a work directory only for the same source. Read the complete source document and write the revision to a new file. You can also check passages online at https://deslopper.ai/.
 
 [Release README](https://github.com/deslopper/deslopper/tree/v0.4.0rc2) · [Runbook](https://github.com/deslopper/deslopper/blob/v0.4.0rc2/RUNBOOK.md) · [Plugin instructions](https://github.com/deslopper/deslopper/blob/v0.4.0rc2/plugins/native/skills/deslopper/SKILL.md)
