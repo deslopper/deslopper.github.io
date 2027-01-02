@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Results · Deslopper</title><meta name="description" content="Compare Deslopper revisions of 24 ICLR passages across 11 editing models.">
-<link rel="stylesheet" href="/landing.css?v=20270101b"><link rel="stylesheet" href="/project.css?v=20270101b"><script defer src="vendor/d3-7.9.0.min.js"></script><script defer src="charts.js"></script></head>
+<link rel="stylesheet" href="/landing.css?v=20270101b"><link rel="stylesheet" href="/project.css?v=20270102a"><script defer src="vendor/d3-7.9.0.min.js"></script><script defer src="charts.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="app-ribbon"><div class="wrap app-ribbon-inner"><span><strong>Live Web App:</strong> Check your writing for AI slop across 58 fields with a sentence-by-sentence report and Zero retention.</span><a class="app-ribbon-btn" href="https://deslopper.ai/">Open deslopper.ai <span aria-hidden="true">↗</span></a></div></div>
 <header class="wrap masthead"><a href="/" class="brand"><span class="monogram" aria-hidden="true">¶</span>Deslopper</a><nav aria-label="Main navigation"><a href="/plugins/">Plugins</a><a href="/paper/">Paper</a><a href="/results/" aria-current="page">Results</a><a href="https://forms.gle/aEmgmcxthP8ecQwQ8" target="_blank" rel="noopener noreferrer">Beta API ↗</a><a class="nav-app-pill" href="https://deslopper.ai/">deslopper.ai <span aria-hidden="true">↗</span></a></nav>
@@ -10,6 +10,7 @@
 <header class="page-head">
 <h1>Results across 11 editing models</h1>
 <p>Each model used Deslopper to revise the same 24 passages from ICLR 2027 submissions whose reviewers had flagged the writing as AI-like. The 24 came from 48 passages, with priority given to those whose earlier revisions received a Human or Mixed label from Pangram.</p>
+<p class="models-takeaway"><strong>Why small is good:</strong> With Deslopper&rsquo;s step-by-step guidance, smaller and faster models do remarkably well at deslopping compared with much bigger ones. Across the 24 passages, <strong>Gemini Helium High</strong> (15 of 24 rated Human, 0.224 mean Slop Index) and <strong>GPT-6.2 Astra</strong> (0.230 mean Slop Index) match or outperform larger frontier models such as <strong>Claude Opus 5.5</strong> (6 of 24 Human, 0.242) and <strong>GPT-6.2 Sol</strong> (6 of 24 Human, 0.232).</p>
 </header>
 <figure class="research-chart" aria-labelledby="bar-title">
 <figcaption>
